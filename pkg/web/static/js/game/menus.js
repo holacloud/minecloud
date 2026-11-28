@@ -20,6 +20,32 @@ const MENU_ESCAPE_HELD_MS = 1500;
 const MENU_LOCK_ANSWER_MS = 3000;
 const MENU_LOCK_NO_PROMISE_MS = 300;
 
+// The pause menu's words (index.html: the elements with data-pause-text, and the ones written here), in the
+// game's language (js/gameLang.js).
+const PAUSE_TEXT = {
+    title: { ES: 'Pausa', EN: 'Paused' },
+    tabGame: { ES: 'Juego', EN: 'Game' },
+    tabView: { ES: 'Imagen', EN: 'Graphics' },
+    tabSound: { ES: 'Sonido', EN: 'Sound' },
+    tabPlayer: { ES: 'Jugador', EN: 'Player' },
+    quality: { ES: 'Calidad', EN: 'Quality' },
+    renderDistance: { ES: 'Distancia de visión', EN: 'Render distance' },
+    fov: { ES: 'Campo de visión', EN: 'Field of view' },
+    sensitivity: { ES: 'Sensibilidad de la vista', EN: 'Look sensitivity' },
+    fullscreenOn: { ES: 'Pantalla completa', EN: 'Fullscreen' },
+    fullscreenOff: { ES: 'Salir de pantalla completa', EN: 'Exit fullscreen' },
+    volume: { ES: 'Volumen general', EN: 'Master volume' },
+    appearance: { ES: 'Editar jugador', EN: 'Edit player' },
+    resume: { ES: 'Continuar', EN: 'Resume' }
+};
+// The stops of the quality slider: ultra is built on RTX, so they go in this order.
+const PAUSE_QUALITY_NAMES = ['Normal', 'RTX', 'Ultra'];
+const PAUSE_TAB_STORAGE_KEY = 'minecloud-pause-tab';
+
+function pauseSay(key) {
+    return gameText(PAUSE_TEXT[key]);
+}
+
 Object.assign(Game.prototype, {
     getHairStyles() {
         return ['short', 'long', 'bob', 'ponytail', 'pixie', 'mohawk', 'sidepart', 'bald'];
@@ -252,13 +278,12 @@ Object.assign(Game.prototype, {
         const volumeInput = document.getElementById('settings-volume');
         const renderDistanceInput = document.getElementById('settings-render-distance');
         const fovInput = document.getElementById('settings-fov');
-        const rtxToggle = document.getElementById('settings-rtx-toggle');
-        const ultraToggle = document.getElementById('settings-ultra-toggle');
+        const qualityInput = document.getElementById('settings-quality');
         const fullscreenToggle = document.getElementById('settings-fullscreen-toggle');
         const appearanceButton = document.getElementById('settings-appearance');
         const resumeButton = document.getElementById('settings-resume');
 
-        if (!sensitivityInput || !volumeInput || !renderDistanceInput || !fovInput || !rtxToggle || !fullscreenToggle || !appearanceButton || !resumeButton) return;
+        if (!sensitivityInput || !volumeInput || !renderDistanceInput || !fovInput || !qualityInput || !fullscreenToggle || !appearanceButton || !resumeButton) return;
 
         sensitivityInput.value = this.mouseSensitivity.toFixed(2);
         volumeInput.value = this.masterVolume.toFixed(2);
@@ -292,6 +317,9 @@ Object.assign(Game.prototype, {
             this.saveSettings();
         });
 
+        // Only where the slider is let go: dragging it across RTX on the way to Ultra rebuilds nothing twice.
+        qualityInput.addEventListener('change', () => this.pauseSetQuality(parseInt(qualityInput.value, 10)));
+
         document.addEventListener('fullscreenchange', () => {
             this.updateSettingsUI();
             this.syncKeyboardLock();
@@ -304,9 +332,22 @@ Object.assign(Game.prototype, {
             languageSelect.addEventListener('change', () => setGameLang(languageSelect.value));
             onGameLangChange((lang) => { languageSelect.value = lang; });
         }
+        onGameLangChange(() => {
+            this.pauseWriteLabels();
+            this.updateSettingsUI();
+        });
 
-        rtxToggle.addEventListener('click', () => this.toggleRTXMode());
-        if (ultraToggle) ultraToggle.addEventListener('click', () => this.toggleUltraMode());
+        for (const tab of document.querySelectorAll('#pause-tabs [data-tab]')) {
+            tab.addEventListener('click', () => this.pauseShowTab(tab.dataset.tab));
+        }
+        let lastTab = null;
+        try {
+            lastTab = window.localStorage.getItem(PAUSE_TAB_STORAGE_KEY);
+        } catch (_error) {
+            // Storage blocked: the first tab it is.
+        }
+        this.pauseShowTab(PAUSE_MENU_TABS.includes(lastTab) ? lastTab : PAUSE_MENU_TABS[0], false);
+
         fullscreenToggle.addEventListener('click', () => this.toggleFullscreen());
         appearanceButton.addEventListener('click', () => this.openAppearanceEditorFromPause());
         resumeButton.addEventListener('pointerdown', (event) => {
@@ -316,33 +357,83 @@ Object.assign(Game.prototype, {
         resumeButton.addEventListener('click', () => this.closePauseMenu());
         document.addEventListener('pointerdown', (event) => this.onDocumentPointerDown(event));
 
+        this.pauseWriteLabels();
+        this.updateSettingsUI();
+    },
+
+    // One tab of the pause menu shows; the menu remembers it for the next time it opens, even after a reload.
+    pauseShowTab(name, remember = true) {
+        for (const tab of document.querySelectorAll('#pause-tabs [data-tab]')) {
+            const chosen = tab.dataset.tab === name;
+            tab.classList.toggle('active', chosen);
+            tab.setAttribute('aria-selected', chosen ? 'true' : 'false');
+        }
+        for (const id of PAUSE_MENU_TABS) {
+            const page = pauseMenuTab(id);
+            if (page) page.classList.toggle('active', id === name);
+        }
+        this.pauseTab = name;
+        if (!remember) return;
+        try {
+            window.localStorage.setItem(PAUSE_TAB_STORAGE_KEY, name);
+        } catch (_error) {
+            // It is remembered until the page closes.
+        }
+    },
+
+    pauseWriteLabels() {
+        for (const element of document.querySelectorAll('#pause-menu [data-pause-text]')) {
+            const text = PAUSE_TEXT[element.dataset.pauseText];
+            if (text) element.textContent = gameText(text);
+        }
+    },
+
+    // 0 normal, 1 RTX, 2 ultra (which always comes with RTX).
+    pauseQualityLevel() {
+        return this.ultraModeEnabled ? 2 : this.rtxModeEnabled ? 1 : 0;
+    },
+
+    // The quality slider's stops. Ultra downloads its code the first time and turns RTX on by itself; if the
+    // download fails the slider goes back to where the game really is.
+    async pauseSetQuality(level) {
+        if (level !== this.pauseQualityLevel()) {
+            if (level === 2) {
+                await this.applyUltraMode(true);
+            } else {
+                if (this.ultraModeEnabled) await this.applyUltraMode(false);
+                if (this.rtxModeEnabled !== (level === 1)) {
+                    this.stopMining();
+                    this.resetMiningBlockVisual(true);
+                    this.applyRTXMode(level === 1);
+                }
+            }
+        }
         this.updateSettingsUI();
     },
 
     updateSettingsUI() {
-        const sensitivityValue = document.getElementById('settings-sensitivity-value');
-        const volumeValue = document.getElementById('settings-volume-value');
-        const renderDistanceValue = document.getElementById('settings-render-distance-value');
-        const fovValue = document.getElementById('settings-fov-value');
-        const rtxToggle = document.getElementById('settings-rtx-toggle');
-        const fullscreenToggle = document.getElementById('settings-fullscreen-toggle');
+        const set = (id, text) => {
+            const element = document.getElementById(id);
+            if (element && element.textContent !== text) element.textContent = text;
+        };
+        set('settings-sensitivity-value', this.mouseSensitivity.toFixed(2));
+        set('settings-volume-value', `${Math.round(this.masterVolume * 100)}%`);
+        set('settings-render-distance-value', String(this.renderDistanceSetting));
+        set('settings-fov-value', String(this.fovSetting));
+        const quality = this.pauseQualityLevel();
+        set('settings-quality-value', PAUSE_QUALITY_NAMES[quality]);
+        set('settings-fullscreen-toggle', document.fullscreenElement ? pauseSay('fullscreenOff') : pauseSay('fullscreenOn'));
+
         const sensitivityInput = document.getElementById('settings-sensitivity');
         const volumeInput = document.getElementById('settings-volume');
         const renderDistanceInput = document.getElementById('settings-render-distance');
         const fovInput = document.getElementById('settings-fov');
-
-        if (sensitivityValue) sensitivityValue.textContent = this.mouseSensitivity.toFixed(2);
-        if (volumeValue) volumeValue.textContent = `${Math.round(this.masterVolume * 100)}%`;
-        if (renderDistanceValue) renderDistanceValue.textContent = String(this.renderDistanceSetting);
-        if (fovValue) fovValue.textContent = String(this.fovSetting);
-        if (rtxToggle) rtxToggle.textContent = this.rtxModeEnabled ? 'Disable RTX' : 'Enable RTX';
-        const ultraToggle = document.getElementById('settings-ultra-toggle');
-        if (ultraToggle) ultraToggle.textContent = this.ultraModeEnabled ? 'Disable Ultra' : 'Enable Ultra';
-        if (fullscreenToggle) fullscreenToggle.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
+        const qualityInput = document.getElementById('settings-quality');
         if (sensitivityInput) sensitivityInput.value = this.mouseSensitivity.toFixed(2);
         if (volumeInput) volumeInput.value = this.masterVolume.toFixed(2);
         if (renderDistanceInput) renderDistanceInput.value = String(this.renderDistanceSetting);
         if (fovInput) fovInput.value = String(this.fovSetting);
+        if (qualityInput) qualityInput.value = String(quality);
     },
 
     applyFovSetting() {

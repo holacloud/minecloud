@@ -335,7 +335,7 @@ function fakeGame(context) {
     const body = made();
     context.document = {
         createElement: made, head: made(), body, pointerLockElement: null, addEventListener() {}, exitPointerLock() {},
-        getElementById: (id) => pageElements.find((element) => element.id === id) || null,
+        getElementById: (id) => (id === 'pause-tab-game' ? row : pageElements.find((element) => element.id === id) || null),
         querySelector: () => row
     };
     context.timers = [];

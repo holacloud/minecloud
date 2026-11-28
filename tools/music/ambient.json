@@ -1,0 +1,38 @@
+{
+  "about": "Ambient versions of the situations, after listening to styles.json: music that is as easy to ignore as to listen to. Long sustained, slowly swelling sounds, no beat, no constant melody, only a few notes now and then and much space; no recognisable genre. Made by generate.py --catalogue tools/music/ambient.json into data/music/ambient/.",
+  "common": "TrackType: Music, VocalType: Instrumental, Genre: Ambient, Genre: Drone. Beatless, extremely slow and spacious ambient music: long sustained tones that swell in and fade out over many seconds, with silence and air between them. No melody to follow, no rhythm, no percussion, no vocals, no build-up and no climax. Very soft and even, like the light in a quiet room.",
+  "tracks": [
+    {
+      "id": "amb_day", "situation": "Day", "seconds": 180,
+      "prompt": "Instruments: Strings, Organ, Piano. Warm, luminous sustained chords of soft bowed strings and a gentle reed organ, drifting slowly between two or three consonant harmonies in D major. Every twenty seconds or so a distant felt piano plays two or three quiet notes and lets them ring away."
+    },
+    {
+      "id": "amb_day_harp", "situation": "Day (other colour)", "seconds": 180,
+      "prompt": "Instruments: Harp, Strings, Flute. A soft, airy bed of sustained high strings in D major, barely moving. Now and then a harp plucks a single low note that rings for a long time, and once in a while a breathy flute holds one long, quiet note and fades away."
+    },
+    {
+      "id": "amb_night", "situation": "Night", "seconds": 180,
+      "prompt": "Instruments: Strings, Glass Harmonica, Celesta. A deep, calm night drone of low muted strings on B with a soft glass harmonica tone floating above it, swelling and fading very slowly. Rarely, a celesta sounds one or two faint notes far away. Peaceful, dark blue and safe."
+    },
+    {
+      "id": "amb_cave", "situation": "Cave", "seconds": 180,
+      "prompt": "Instruments: Strings, Marimba. A low, cool, cavernous drone of soft strings and air, with very long reverb, like a huge stone hall. Every so often a single soft marimba note falls like a drop of water and echoes away into the distance. Mysterious and still, never frightening."
+    },
+    {
+      "id": "amb_water", "situation": "Underwater", "seconds": 120,
+      "prompt": "Instruments: Vibraphone, Strings. A weightless, muffled underwater wash: a slow, shimmering bowed vibraphone tone and soft high strings blurred in deep reverb, rising and falling like gentle waves of light. Now and then a quiet bubbling harp note."
+    },
+    {
+      "id": "amb_rain", "situation": "Rain (over the bed)", "seconds": 120,
+      "prompt": "Instruments: Piano. A very soft, distant felt piano in a big hall: single notes and the occasional two-note interval in D major pentatonic, far apart, each left to ring until it disappears, with long silences between them."
+    },
+    {
+      "id": "amb_danger", "situation": "Monster near (over the bed)", "seconds": 90,
+      "prompt": "Instruments: Cello, Strings. A quiet, uneasy low drone of cellos on B and F sharp that slowly swells and recedes like breathing, with a soft, unresolved high string harmonic hovering above. Tense but soft and slow, never loud or startling."
+    },
+    {
+      "id": "amb_palace", "situation": "Inside a big building", "seconds": 180,
+      "prompt": "Instruments: Organ, Strings, Choir Pad. A spacious, reverent sustained chord of a soft pipe organ and strings in a vast stone hall, changing harmony only every half minute, with the long natural echo of the building. Calm, grand and gentle."
+    }
+  ]
+}

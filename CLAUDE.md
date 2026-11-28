@@ -36,6 +36,7 @@ before calling it done. There is no CI: nothing else will catch a red test.
 | `pkg/network/` | The server: `registry.go` is how a mechanic plugs in, `websocket.go` the hub; each mechanic has its own file (`glow_block.go`, `power.go`, `animals.go`...). |
 | `pkg/world/`, `pkg/terrain/` | Chunk storage and terrain generation. A rule of the generator is written twice: there and in `js/terrainGen.js`, its mirror for the viewer; fingerprints in `ores_test.go` and `fossils_test.go` hold the two together. |
 | `test/js/` | Node tests: they run the real scripts of `index.html` in a VM with stand-ins for the browser. `support/game.js` has the script list, `anyStub` and loaders to start a new test from. |
+| `tools/music/` | The background music (`js/game/music.js`). Takes are made on a GPU with Stable Audio 3 by `generate.py` from the prompts of a catalogue (`ambient.json` is the one the game plays), listened to in `data/music/`, chosen in `game_music.json`, and `build.py` masters them into `pkg/web/static/music/` (Opus and AAC, names with a hash: the one thing browsers may cache) and writes `js/game/music_tracks.js`. `node --test test/js/music.test.js`. |
 | `GUIA.md` | The player's reference of every mechanic, in Spanish. Kept up to date with each feature. |
 
 ## How the client is put together
@@ -58,7 +59,8 @@ before calling it done. There is no CI: nothing else will catch a red test.
   { ... })` to hear (any type the server sends, and `'connected'`; several handlers may share one). Never
   `this.network.on(...)` from a feature: `game_hooks.test.js` fails.
 - What a feature sets up once the game has started (a button in the pause menu, a listener of the language):
-  `registerGameInit(function () { ... })`. Items, recipes and loading saved state go in `registerGameContent`.
+  `registerGameInit(function () { ... })`. The pause menu has four tabs; a control goes in one with
+  `pauseMenuTab('game' | 'view' | 'sound' | 'player')` (`extensions.js`, `test/js/pause_menu.test.js`). Items, recipes and loading saved state go in `registerGameContent`.
 - **Changing a block** (anything: a tool, a mob, a panel): `this.placeBlockForAll({ x, y, z, blockType })` and
   `this.removeBlockForAll(x, y, z)` (`game/block_edits.js`). Never `world.addBlock` plus a `blockPlace` message
   by hand: `block_edits.test.js` fails. `this.blockEditRefusal(x, z)` gives the line to show when the player

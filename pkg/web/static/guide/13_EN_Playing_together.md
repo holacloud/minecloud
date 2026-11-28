@@ -25,7 +25,8 @@ time.
 ## Other players
 
 - Each player is a figure with a face and their **name above**. Clothing colours come from their identity,
-  and anyone can change their look with **Edit Player** (in the pause menu or on the title screen).
+  and anyone can change their look with **Edit player** (**Player** tab of the pause menu) or from the title
+  screen.
 - You hear the **footsteps** of nearby players.
 - The **player list** shows who is online. Click a name to have the camera **follow** them; **Escape**
   brings you back.

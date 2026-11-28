@@ -1,0 +1,14 @@
+{
+  "about": "The pieces the game plays (js/game/music.js), by situation: tools/music/build.py masters each take listed here (from data/music/), encodes it into pkg/web/static/music/ and writes js/game/music_tracks.js. A bed is the music of a place and time; a layer sounds over the bed while its situation lasts. Several takes of a situation are chosen from at random.",
+  "loudness": {"bed": -24, "rain": -28, "danger": -27, "water": -27},
+  "situations": {
+    "day": {"role": "bed", "takes": ["ambient/amb_day/amb_day_s101", "ambient/amb_day/amb_day_s102", "ambient/amb_day/amb_day_s103",
+                                     "ambient/amb_day_harp/amb_day_harp_s101", "ambient/amb_day_harp/amb_day_harp_s102", "ambient/amb_day_harp/amb_day_harp_s103"]},
+    "night": {"role": "bed", "takes": ["ambient/amb_night/amb_night_s101", "ambient/amb_night/amb_night_s102", "ambient/amb_night/amb_night_s103"]},
+    "cave": {"role": "bed", "takes": ["ambient/amb_cave/amb_cave_s101", "ambient/amb_cave/amb_cave_s102", "ambient/amb_cave/amb_cave_s103"]},
+    "indoor": {"role": "bed", "takes": ["ambient/amb_palace/amb_palace_s101", "ambient/amb_palace/amb_palace_s102", "ambient/amb_palace/amb_palace_s103"]},
+    "rain": {"role": "rain", "takes": ["ambient/amb_rain/amb_rain_s101", "ambient/amb_rain/amb_rain_s102", "ambient/amb_rain/amb_rain_s103"]},
+    "danger": {"role": "danger", "takes": ["ambient/amb_danger/amb_danger_s101", "ambient/amb_danger/amb_danger_s102", "ambient/amb_danger/amb_danger_s103"]},
+    "water": {"role": "water", "takes": ["ambient/amb_water/amb_water_s101", "ambient/amb_water/amb_water_s102", "ambient/amb_water/amb_water_s103"]}
+  }
+}

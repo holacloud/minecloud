@@ -25,7 +25,8 @@ vez.
 ## Los otros jugadores
 
 - Cada jugador es un muñeco con cara, con su **nombre encima**. El color de la ropa sale de su identidad, y
-  cada uno puede cambiar su aspecto con **Edit Player** (en el menú de pausa o la pantalla de inicio).
+  cada uno puede cambiar su aspecto con **Editar jugador** (pestaña **Jugador** del menú de pausa) o desde la
+  pantalla de inicio.
 - Se oyen los **pasos** de los jugadores cercanos.
 - La **lista de jugadores** muestra quién está conectado. Haz clic en un nombre para que la cámara lo
   **siga**; **Escape** te devuelve.

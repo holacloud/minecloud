@@ -18,9 +18,18 @@ import (
 
 // The fonts of the guide's web pages (static/fonts, pkg/web/book.go): not every system's table of types knows
 // woff2, and a font served as anything else is refused by some browsers.
+// The music (static/music, js/game/music.js) as audio, for the same reason: a browser refuses to play a file
+// it is told is something else.
 func init() {
 	mime.AddExtensionType(".woff2", "font/woff2")
+	mime.AddExtensionType(".webm", "audio/webm")
+	mime.AddExtensionType(".m4a", "audio/mp4")
 }
+
+// The pieces of music are the one thing a browser may keep: their names carry a hash of their sound
+// (tools/music/build.py), so a new version is a new name and an old copy is never played by mistake. Without
+// this a child would download minutes of music again every time a piece starts.
+const staticMusicDir = "/music/"
 
 // What is worth compressing. Everything else (and anything unusual: a range, a directory) is served as ever.
 var staticCompressed = map[string]bool{
@@ -48,6 +57,9 @@ func newStaticHandler(files fs.FS) http.Handler {
 }
 
 func (h *staticHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if strings.HasPrefix(r.URL.Path, staticMusicDir) && !strings.HasSuffix(r.URL.Path, "/") {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	}
 	file := h.fileFor(r)
 	if file == nil {
 		h.plain.ServeHTTP(w, r)

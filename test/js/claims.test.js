@@ -31,7 +31,6 @@ function fakeGame({ lang = 'ES', creative = false } = {}) {
     const byId = new Map();
     const pauseRow = fakeElement('div');
     const document = {
-        querySelector: (selector) => (selector === '#pause-menu .pause-actions-main' ? pauseRow : null),
         body: { appendChild(child) { if (child.id) byId.set(child.id, child); } },
         head: { appendChild() {} },
         pointerLockElement: null,
@@ -58,6 +57,7 @@ function fakeGame({ lang = 'ES', creative = false } = {}) {
         registerBlockEditGuard: (guard) => hooks.guards.push(guard),
         registerGameInit: (hook) => hooks.init.push(hook),
         registerNetworkHandler: (type, handler) => hooks.heard.push([type, handler]),
+        pauseMenuTab: (tab) => (tab === 'game' ? pauseRow : null),
         BLOCK_EDIT_GUARDS: hooks.guards
     });
     context.now = 10000;

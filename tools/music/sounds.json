@@ -1,0 +1,16 @@
+{
+  "about": "Raw material for generative ambient music (the tape-loop way of composing): single notes and sustained tones of each instrument, which tools/music/generative.py tunes to a scale and plays in loops of different lengths. Made by generate.py --catalogue tools/music/sounds.json into data/music/sounds/.",
+  "common": "TrackType: Instrument, one-shot sample. A single isolated note, recorded close and clean in a quiet room with a little natural room sound. Only one note, nothing before or after it, no other instruments, no melody.",
+  "tracks": [
+    {"id": "piano", "seconds": 10, "prompt": "Instruments: Piano. One single soft felt piano note in the middle register, played gently, ringing out with a long natural decay until silence."},
+    {"id": "harp", "seconds": 10, "prompt": "Instruments: Harp. One single concert harp note plucked softly in the low-middle register, warm and round, ringing for a long time until silence."},
+    {"id": "celesta", "seconds": 8, "prompt": "Instruments: Celesta. One single soft celesta note, high and bell-like, gently struck, fading slowly into silence."},
+    {"id": "vibraphone", "seconds": 10, "prompt": "Instruments: Vibraphone. One single vibraphone note struck with a soft mallet, motor off, warm and pure, ringing for a long time until silence."},
+    {"id": "marimba", "seconds": 6, "prompt": "Instruments: Marimba. One single soft marimba note in the low-middle register, struck with a soft yarn mallet, round and woody."},
+    {"id": "flute", "seconds": 12, "prompt": "Instruments: Flute. One single long, soft concert flute note, breathy gentle attack, held steady for about eight seconds with no vibrato, then fading out softly."},
+    {"id": "cello", "seconds": 14, "prompt": "Instruments: Cello. One single long low cello note, bowed very softly, slowly swelling in from silence, held steady, then slowly fading back to silence."},
+    {"id": "strings", "seconds": 16, "prompt": "Instruments: Strings. One single long sustained note played in unison by a soft string ensemble, slowly swelling in from silence, held smooth and warm, then slowly fading away."},
+    {"id": "organ", "seconds": 16, "prompt": "Instruments: Organ. One single long soft reed organ note in the low register, gentle and warm, swelling in, held steady, then fading out."},
+    {"id": "glass", "seconds": 14, "prompt": "Instruments: Glass Harmonica. One single long pure glass harmonica tone, like a wet finger on a crystal glass, soft and steady, slowly fading in and out."}
+  ]
+}

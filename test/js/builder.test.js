@@ -86,9 +86,10 @@ function load() {
     const body = makeElement('body');
     const document = {
         pointerLockElement: null, body, head: anyStub(), addEventListener() {},
-        querySelector: (selector) => (selector === '#pause-menu .pause-actions-main' ? pauseRow : null), querySelectorAll: () => [],
+        querySelector: () => null, querySelectorAll: () => [],
         createElement: (tag) => (tag === 'canvas' ? canvasStub() : makeElement()),
         getElementById(id) {
+            if (id === 'pause-tab-game') return pauseRow;
             if (id === 'settings-builder' || id === 'settings-claim-home') return pauseRow.children.find((child) => child.id === id) || null;
             if (id === 'claim-notice' || id === 'builder-indicator') return body.children.find((child) => child.id === id) || null;
             if (!elements.has(id)) elements.set(id, makeElement(id));

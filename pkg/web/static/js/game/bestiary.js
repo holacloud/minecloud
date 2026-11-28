@@ -453,7 +453,7 @@ Object.assign(Game.prototype, {
     },
 
     bestiaryAddPauseButton() {
-        const row = document.querySelector('#pause-menu .pause-actions-main');
+        const row = pauseMenuTab('game');
         if (!row || document.getElementById('settings-bestiary')) return;
         const button = document.createElement('button');
         button.id = 'settings-bestiary';

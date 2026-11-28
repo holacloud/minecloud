@@ -335,7 +335,7 @@ Los frascos colocados se guardan al recargar la página.
 Un cuaderno de campo con todo lo que vive en el mundo: 35 animales y criaturas y 17 organismos microscópicos, 52 tarjetas
 en total, en el idioma del juego (`js/game/bestiary_text.js`). Los [animales extintos](#animales-extintos) van aparte.
 
-- **Abrir:** tecla **B**, o el botón "Bestiario (B)" del menú de pausa.
+- **Abrir:** tecla **B**, o el botón "Bestiario (B)" de la pestaña Juego del menú de pausa.
 - **Cerrar:** Escape, B, el botón "Cerrar" o un clic fuera del panel.
 
 ### Descubrir especies
@@ -885,7 +885,7 @@ jugador. Las decide el servidor; el cliente solo dibuja, avisa y comprueba antes
 - **Cliente:** borde a menos de 12 bloques (líneas en el suelo, columnas en las esquinas; verde la tuya, violeta en la que eres
   invitado, ámbar ajena, azul la zona de inicio), aviso al entrar, panel del mojón (clic derecho del dueño), comprobaciones antes de minar, colocar o abrir
   (un visitante puede usar herramientas que solo miran: multímetro, cinta métrica, termómetro, tubo de muestras…, y leer un cartel con clic derecho).
-- **Ir a tu parcela:** «Ir a mi parcela» en el menú de pausa (`settings-claim-home`) o `/home`. El cliente pide `claimHome {}`;
+- **Ir a tu parcela:** «Ir a mi parcela» en la pestaña Juego del menú de pausa (`settings-claim-home`) o `/home`. El cliente pide `claimHome {}`;
   el servidor contesta `claimHomeResult` solo al dueño (`ofOwner`: un invitado o cualquier otro recibe `reason: "none"`) con el
   mojón y el cuadrado, como mucho una vez cada `claimHomeCooldown` (30 s) por jugador estable, sea cual sea la pestaña (antes:
   `reason: "wait"` y `wait` en segundos). No cuesta nada. El cliente baja al jugador del caballo o del asiento (`dismount`,
@@ -1096,3 +1096,45 @@ lo que se ve y un rincón de ciencia:
   Ciencia: contar de 20 en 20, el cero, los dos calendarios, Venus y el Sol.
 - **Palacio volcánico** (320, `construction_palace_volcanic.js`), el Palacio del Volcán: basalto, obsidiana y roca de magma, y
   la sala de los minerales (las tres familias de rocas, las columnas de basalto, menas y elementos).
+
+## Música
+
+El juego tiene música de fondo ambiental (`js/game/music.js`): sonidos largos y suaves, casi sin melodía ni ritmo, pensados
+para poder ignorarla durante horas. Se oye después del primer clic o tecla (el navegador no deja sonar nada antes).
+
+- **Apagarla y volumen:** en la pestaña **Sonido** del menú de pausa, «Música: sí / no» y, debajo, **Volumen de la música**
+  (que el volumen general también afecta). Apagada, lo que suena se funde en un segundo y medio y no se descarga nada más;
+  al encenderla vuelve con el volumen que tenía, tras unos segundos de silencio. El navegador guarda las dos cosas
+  (`localStorage` `minecloud-music`). Calla mientras la pestaña está oculta.
+- **Lecho:** la música de dónde y cuándo estás. **Día** y **noche** al aire libre (de noche desde la mitad del día del juego
+  hasta poco antes del amanecer), **cueva** bajo un techo grueso que es sobre todo roca y tierra (5 bloques o más), e
+  **interior** bajo un techo con paredes al menos en tres lados (una casa, un palacio). Las hojas no son techo.
+- Cada situación tiene **varias piezas** (6 de día, 3 de las demás) y se elige una al azar, nunca la misma dos veces
+  seguidas. Al terminar una pieza hay un **silencio** de 25 a 100 segundos antes de la siguiente.
+- Un cambio de situación tiene que durar **6 segundos** antes de que la música lo siga; entonces una pieza se funde con la
+  otra en 10 segundos. Asomarse a una cueva no cambia nada.
+- **Capas** que suenan encima del lecho mientras dura su situación: **lluvia** (cuando llueve, salvo en cuevas y bajo el
+  agua), **peligro** (un mob hostil a menos de 20 bloques; más fuerte cuanto más cerca, del todo a menos de 7) y **agua**
+  (con la cabeza bajo el agua: el resto de la música se oye apagado, filtrado por debajo de 650 Hz).
+- Las piezas se hicieron con Stable Audio 3 (`tools/music/`): `game_music.json` dice cuáles usa el juego y
+  `tools/music/build.py` las prepara en `pkg/web/static/music/` (Opus, y AAC para los navegadores sin Opus).
+
+## Menú de pausa
+
+**Escape** abre el menú de pausa (`js/game/menus.js`). Tiene cuatro pestañas y el botón **Continuar** debajo de todas;
+recuerda la última pestaña abierta, también al recargar (`localStorage` `minecloud-pause-tab`). Todo está en el idioma
+del juego, salvo «Idioma / Language», que se lee en los dos.
+
+| Pestaña | Qué hay |
+|---|---|
+| **Juego** | Guía (H), Bestiario (B), Ir a mi parcela, Modo constructor: sí / no |
+| **Imagen** | **Calidad** (Normal, RTX, Ultra), distancia de visión (2 a 7), campo de visión (55 a 100), sensibilidad de la vista (0,5 a 2,5) y pantalla completa |
+| **Sonido** | Volumen general, «Música: sí / no» y volumen de la música |
+| **Jugador** | Editar jugador, idioma y tu código de jugador |
+
+- **Calidad** es un deslizador de tres posiciones; cambia al soltarlo. Ultra va encima de RTX: elegirlo enciende los dos,
+  y bajar a RTX deja RTX. La primera vez Ultra descarga código extra; si no puede, el deslizador vuelve a donde estaba. La
+  calidad elegida se recuerda para la próxima vez. **/rtx** y **R** tres veces seguidas siguen funcionando.
+- El menú mide lo que su pestaña más alta, para no dar saltos al cambiar de pestaña.
+- Una función nueva pone su control en una pestaña con `pauseMenuTab('game' | 'view' | 'sound' | 'player')`
+  (`js/extensions.js`) desde su `registerGameInit`.

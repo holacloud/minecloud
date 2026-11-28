@@ -186,6 +186,18 @@ function registerModalPanel(panel) {
     MODAL_PANELS.push(panel);
 }
 
+// The pause menu has four tabs (index.html, js/game/menus.js): 'game' (buttons that open or do something: the
+// guide, the bestiary, going to your plot), 'view' (graphics), 'sound' and 'player' (your look, the language,
+// your player code). A feature puts its control in one from its registerGameInit, when the menu exists:
+// pauseMenuTab('game').appendChild(button). A button in the game tab is laid out two by two by itself; a
+// slider goes in a <div class="pause-row"> with its <label>. Null where there is no page (a test).
+const PAUSE_MENU_TABS = ['game', 'view', 'sound', 'player'];
+function pauseMenuTab(tab) {
+    if (!PAUSE_MENU_TABS.includes(tab)) throw new Error(`pauseMenuTab: no tab '${tab}'`);
+    if (typeof document === 'undefined' || !document || typeof document.getElementById !== 'function') return null;
+    return document.getElementById(`pause-tab-${tab}`);
+}
+
 // Once per frame, after the mobs moved: updater(delta) (client-side entities of a mechanic).
 // What the server says: registerNetworkHandler('glowSet', function (payload) { ... }). Any message type
 // the server sends, and 'connected' (every time the socket opens, reconnections too). Several handlers

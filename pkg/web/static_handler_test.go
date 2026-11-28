@@ -114,7 +114,8 @@ func TestWhatIsNotToCompressIsServedAsEver(t *testing.T) {
 	}
 }
 
-// Nothing here lets a browser keep a file: a child must never play yesterday's client on today's server.
+// Nothing here lets a browser keep a file: a child must never play yesterday's client on today's server. The
+// music is the exception (TestTheMusicIsKeptAndServedAsAudio).
 func TestNothingIsCached(t *testing.T) {
 	answer := staticGet(t, StaticHandler(), http.MethodGet, "/js/game.js", map[string]string{"Accept-Encoding": "gzip"})
 	for _, name := range []string{"Cache-Control", "ETag", "Last-Modified", "Expires"} {
@@ -137,5 +138,36 @@ func TestTheFontsAreServedAsFonts(t *testing.T) {
 				t.Errorf("%s: not the woff2 file itself", name)
 			}
 		}
+	}
+}
+
+// The pieces of music (js/game/music.js) are served as audio, in ranges (Safari asks for them before it plays),
+// and may be kept for ever: their names change with their sound (tools/music/build.py).
+func TestTheMusicIsKeptAndServedAsAudio(t *testing.T) {
+	names, err := fs.Glob(MustStaticFS(), "music/*")
+	if err != nil || len(names) == 0 {
+		t.Fatalf("no music: %v", err)
+	}
+	types := map[string]string{".webm": "audio/webm", ".m4a": "audio/mp4"}
+	for _, name := range names {
+		want, ok := types[name[strings.LastIndex(name, "."):]]
+		if !ok {
+			t.Errorf("%s: not a piece of music", name)
+			continue
+		}
+		whole := staticGet(t, StaticHandler(), http.MethodGet, "/"+name, map[string]string{"Accept-Encoding": "gzip"})
+		if whole.Code != http.StatusOK || whole.Header().Get("Content-Type") != want || whole.Header().Get("Content-Encoding") != "" {
+			t.Errorf("%s: %d %s %s", name, whole.Code, whole.Header().Get("Content-Type"), whole.Header().Get("Content-Encoding"))
+		}
+		if whole.Header().Get("Cache-Control") != "public, max-age=31536000, immutable" {
+			t.Errorf("%s: Cache-Control %q", name, whole.Header().Get("Cache-Control"))
+		}
+		part := staticGet(t, StaticHandler(), http.MethodGet, "/"+name, map[string]string{"Range": "bytes=0-99"})
+		if part.Code != http.StatusPartialContent || part.Body.Len() != 100 {
+			t.Errorf("%s: a range gives %d with %d bytes", name, part.Code, part.Body.Len())
+		}
+	}
+	if folder := staticGet(t, StaticHandler(), http.MethodGet, "/music/", nil); folder.Header().Get("Cache-Control") != "" {
+		t.Errorf("the folder itself is kept: %q", folder.Header().Get("Cache-Control"))
 	}
 }

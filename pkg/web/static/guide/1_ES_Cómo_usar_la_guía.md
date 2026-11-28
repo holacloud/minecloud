@@ -7,7 +7,7 @@ Cada número de la guía es un **tema**; si la imprimes, un tema puede ocupar va
 
 - **H** abre el libro **por el tema donde lo dejaste**, incluso después de recargar.
 - **H**, **Escape**, el botón **✕** o un clic fuera del libro lo cierran.
-- En el menú de pausa (**Escape**) también hay un botón **Guide (H)**.
+- En el menú de pausa (**Escape**), pestaña **Juego**, también hay un botón **Guía (H)**.
 
 ## Pasar de tema
 

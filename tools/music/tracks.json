@@ -1,0 +1,103 @@
+{
+  "about": "The background music of the game, made with Stable Audio 3 Medium by tools/music/generate.py. Every track shares the family below, so that any two can be crossfaded or layered without clashing. Tracks are generated one at a time, listened to, and only then is the next one made.",
+  "family": {
+    "tempo": "72 BPM",
+    "keys": "D major by day, B minor (its relative minor) by night and underground",
+    "instruments": "concert harp, soft felt piano, wooden flute, celesta, marimba, vibraphone, soft strings",
+    "never": "drums, vocals, synth leads, electronic beats, sudden loud hits"
+  },
+  "common": "TrackType: Music, VocalType: Instrumental, Genre: Ambient, Genre: New Age. Gentle acoustic recording with a soft natural room reverb, no drums, no percussion kit, no vocals, no electronic sounds. Calm and unhurried, made to be listened to quietly for hours.",
+  "tracks": [
+    {
+      "id": "day_1",
+      "role": "bed",
+      "situation": "Day, on the surface, nothing special going on",
+      "seconds": 180,
+      "prompt": "Instruments: Piano, Harp, Flute. A peaceful instrumental for a sunny afternoon in a green meadow. A soft felt piano plays sparse, warm chords with long pauses, a concert harp adds slow rippling arpeggios, and a wooden flute now and then floats a simple, tender melody. Quietly happy and warm. D major, 72 BPM."
+    },
+    {
+      "id": "night_1",
+      "role": "bed",
+      "situation": "Night, on the surface",
+      "seconds": 180,
+      "prompt": "Instruments: Celesta, Harp, Strings. A hushed, starry night lullaby. A celesta plays a slow, music-box-like melody, a harp answers with soft low notes, and muted strings hold long, quiet chords underneath. Dreamy, safe and a little mysterious, never scary. B minor, 72 BPM."
+    },
+    {
+      "id": "dawn_1",
+      "role": "motif",
+      "situation": "Sunrise: played over the bed now and then, not every day",
+      "seconds": 30,
+      "prompt": "Instruments: Harp, Flute. A short sunrise motif: a harp glissando opens into a rising, hopeful flute phrase over a warm sustained chord, then settles and fades out. Fresh, bright and gentle. D major, 72 BPM."
+    },
+    {
+      "id": "dusk_1",
+      "role": "motif",
+      "situation": "Sunset: played over the bed now and then",
+      "seconds": 30,
+      "prompt": "Instruments: Piano, Strings. A short sunset motif: a soft piano plays a slow descending phrase over warm, fading strings, then a last quiet chord rings out. Tender and calm, the end of a good day. B minor resolving to D major, 72 BPM."
+    },
+    {
+      "id": "rain_1",
+      "role": "layer",
+      "situation": "Rain: added over the bed while it rains",
+      "seconds": 120,
+      "prompt": "TrackType: Instrument, Instruments: Piano. A soft, intimate solo felt piano for a rainy afternoon by the window: slow, sparse single notes and gentle two-note figures like falling drops, lots of space between them. Cosy and thoughtful. D major, 72 BPM."
+    },
+    {
+      "id": "water_1",
+      "role": "layer",
+      "situation": "Underwater: the current music is also low-pass filtered in the browser",
+      "seconds": 120,
+      "prompt": "Instruments: Vibraphone, Harp. A slow, floating underwater instrumental: a soft vibraphone with gentle tremolo plays wide, shimmering chords, a harp adds slow bubbling notes, everything blurred in deep, wet reverb. Weightless and curious. D major, 72 BPM."
+    },
+    {
+      "id": "danger_1",
+      "role": "layer",
+      "situation": "A monster nearby: grows with how close it is. Tension, never a fright: players are children",
+      "seconds": 90,
+      "prompt": "TrackType: Instrument, Instruments: Cello, Strings. A quiet suspense layer: low cellos play a slow, soft repeating pulse on two notes, with a faint, distant timpani roll swelling and fading. Watchful and tense but soft, never loud or startling. B minor, 72 BPM."
+    },
+    {
+      "id": "cave_1",
+      "role": "bed",
+      "situation": "Underground, in a cave",
+      "seconds": 180,
+      "prompt": "Instruments: Marimba, Harp, Strings. A slow cave instrumental: soft marimba notes like drops of water echoing in a big stone hall, a low, quiet string drone, and a harp now and then plucking a curious little figure. Mysterious, cool and full of wonder, never frightening. B minor, 72 BPM."
+    },
+    {
+      "id": "forest_1",
+      "role": "bed",
+      "situation": "Day in a forest biome",
+      "seconds": 180,
+      "prompt": "Instruments: Flute, Marimba, Harp. A gentle woodland instrumental: a wooden flute plays a light, wandering tune like a bird, a soft marimba keeps a lazy, rolling pattern, and a harp adds dappled, sunlit arpeggios. Green, alive and playful. D major, 72 BPM."
+    },
+    {
+      "id": "desert_1",
+      "role": "bed",
+      "situation": "Day in a desert biome",
+      "seconds": 180,
+      "prompt": "Instruments: Harp, Flute, Hand Drum. A warm desert instrumental: a harp plays a slow, exotic figure in a mode with a raised third, a breathy low flute sings long notes over the dunes, and a hand drum taps very softly and rarely. Hot, wide and calm. D Phrygian dominant, 72 BPM."
+    },
+    {
+      "id": "rocky_1",
+      "role": "bed",
+      "situation": "Day in the mountains (the rocky biome)",
+      "seconds": 180,
+      "prompt": "Instruments: Strings, Harp, French Horn. A wide mountain-top instrumental: soft strings hold long, open fifths like cold clear air, a distant French horn plays a slow noble phrase, and a harp adds sparkling high notes. Majestic but gentle. D major, 72 BPM."
+    },
+    {
+      "id": "sea_1",
+      "role": "bed",
+      "situation": "Day on a beach or out at sea",
+      "seconds": 180,
+      "prompt": "Instruments: Acoustic Guitar, Harp, Vibraphone. A breezy seaside instrumental: a nylon-string guitar picks a slow, swaying pattern like waves, a harp adds gentle sparkles, and a soft vibraphone floats long notes. Sunny, salty and relaxed. D major, 72 BPM."
+    },
+    {
+      "id": "palace_1",
+      "role": "bed",
+      "situation": "Inside one of the big buildings (palaces and the like), if the game can tell",
+      "seconds": 180,
+      "prompt": "Instruments: Harpsichord, Strings, Flute. A gentle baroque-style chamber instrumental for a grand old palace: a soft harpsichord plays an elegant, unhurried figure, a small string ensemble answers politely, and a flute adds a graceful line. Stately, curious and a little playful. D major, 72 BPM."
+    }
+  ]
+}

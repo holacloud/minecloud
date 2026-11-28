@@ -4,22 +4,23 @@ MineCloud tiene tres niveles de gráficos. Cuanto más alto, más bonito... y m�
 
 | Modo | Cómo se ve |
 |---|---|
-| **Clásico** | texturas sencillas y luz básica, sin sombras. El más ligero |
+| **Normal** | texturas sencillas y luz básica, sin sombras. El más ligero |
 | **RTX** | sombras suaves, texturas reales en los bloques principales, mejor iluminación y ondas en el agua |
 | **Ultra** | todo lo de RTX, más cielo realista, **bloom**, rayos de sol y efectos de cine |
 
 ## Modo RTX
 
-- Se activa con el botón **Toggle RTX** del menú de pausa (**Escape**), con el comando **/rtx**, o
-  pulsando **R tres veces seguidas** (en poco más de un segundo).
+- Se elige en el menú de pausa (**Escape**), pestaña **Imagen**: el deslizador **Calidad** tiene tres posiciones,
+  **Normal**, **RTX** y **Ultra**. También se enciende y apaga con el comando **/rtx** o pulsando **R tres veces
+  seguidas** (en poco más de un segundo).
 - Los bloques proyectan **sombras**; sin RTX no hay sombras.
 - El agua muestra **ondas** cuando algo la toca.
 
 ## Modo Ultra
 
-- Se activa con el botón **Toggle Ultra** del menú de pausa. La primera vez descarga un poco de código
-  extra.
-- Activar Ultra enciende también RTX. Apagar RTX apaga también Ultra.
+- Se elige con el deslizador **Calidad**, a la derecha del todo. La primera vez descarga un poco de código
+  extra; si no puede, el deslizador vuelve a donde estaba.
+- Ultra va encima de RTX: elegir Ultra enciende también RTX, y bajar a RTX o a Normal apaga Ultra.
 - Qué añade:
   - un **cielo atmosférico** que ilumina los materiales,
   - **bloom**: lo que brilla resplandece, como los frascos de luciérnagas o los ojos de los búhos,
@@ -32,13 +33,19 @@ El juego **recuerda** el modo que elegiste para la próxima vez.
 
 ## Ajustes del menú de pausa
 
-| Ajuste | Para qué |
-|---|---|
-| Look Sensitivity | velocidad del ratón al mirar (0,5 a 2,5) |
-| Master Volume | volumen general |
-| Render Distance | cuánto mundo se carga a tu alrededor (2 a 7); bájalo si el juego va lento |
-| FOV | ángulo de visión (55 a 100) |
-| Toggle Fullscreen | pantalla completa |
+El menú de pausa tiene cuatro pestañas: **Juego** (la guía, el bestiario, ir a tu parcela), **Imagen**, **Sonido** y
+**Jugador** (tu aspecto, el idioma y tu código de jugador). Recuerda la última que abriste.
+
+| Pestaña | Ajuste | Para qué |
+|---|---|---|
+| Imagen | Calidad | Normal, RTX o Ultra |
+| Imagen | Distancia de visión | cuánto mundo se carga a tu alrededor (2 a 7); bájala si el juego va lento |
+| Imagen | Campo de visión | ángulo de visión (55 a 100) |
+| Imagen | Sensibilidad de la vista | velocidad del ratón al mirar (0,5 a 2,5) |
+| Imagen | Pantalla completa | ocupar toda la pantalla |
+| Sonido | Volumen general | el volumen de todo |
+| Sonido | Música: sí / no | apagar o encender la música de fondo |
+| Sonido | Volumen de la música | lo fuerte que suena la música |
 
 ## La cámara
 

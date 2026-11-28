@@ -204,17 +204,19 @@ Object.assign(Game.prototype, {
     },
 
     guideAddPauseButton() {
-        const row = document.querySelector('#pause-menu .pause-actions-main');
+        const row = pauseMenuTab('game');
         if (!row || document.getElementById('settings-guide')) return;
         const button = document.createElement('button');
         button.id = 'settings-guide';
         button.type = 'button';
-        button.textContent = 'Guide (H)';
         button.addEventListener('click', () => {
             this.closePauseMenu(false);
             this.guideShow();
         });
         row.appendChild(button);
+        const label = () => { button.textContent = gameText({ ES: 'Guía (H)', EN: 'Guide (H)' }); };
+        label();
+        onGameLangChange(label);
     },
 
     guideOnKeyDown(event) {

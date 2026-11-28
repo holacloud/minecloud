@@ -4,22 +4,23 @@ MineCloud has three graphics levels. The higher, the prettier... and the more wo
 
 | Mode | What it looks like |
 |---|---|
-| **Classic** | simple textures and basic lighting, no shadows. The lightest |
+| **Normal** | simple textures and basic lighting, no shadows. The lightest |
 | **RTX** | soft shadows, real textures on the main blocks, better lighting and ripples on the water |
 | **Ultra** | everything in RTX, plus a realistic sky, **bloom**, sun rays and film effects |
 
 ## RTX mode
 
-- Turn it on with the **Toggle RTX** button in the pause menu (**Escape**), with the **/rtx** command, or
-  by pressing **R three times in a row** (within about a second).
+- Choose it in the pause menu (**Escape**), **Graphics** tab: the **Quality** slider has three stops,
+  **Normal**, **RTX** and **Ultra**. The **/rtx** command or pressing **R three times in a row** (within about a
+  second) also turns it on and off.
 - Blocks cast **shadows**; without RTX there are no shadows.
 - Water shows **ripples** when something touches it.
 
 ## Ultra mode
 
-- Turn it on with the **Toggle Ultra** button in the pause menu. The first time it downloads a little extra
-  code.
-- Turning Ultra on also turns RTX on. Turning RTX off also turns Ultra off.
+- Choose it with the **Quality** slider, all the way to the right. The first time it downloads a little extra
+  code; if it cannot, the slider goes back to where it was.
+- Ultra is built on RTX: choosing Ultra also turns RTX on, and going down to RTX or Normal turns Ultra off.
 - What it adds:
   - an **atmospheric sky** that lights the materials,
   - **bloom**: whatever glows shines, like firefly jars or owls' eyes,
@@ -32,13 +33,19 @@ The game **remembers** the mode you chose for next time.
 
 ## Pause menu settings
 
-| Setting | What for |
-|---|---|
-| Look Sensitivity | mouse speed when looking around (0.5 to 2.5) |
-| Master Volume | overall volume |
-| Render Distance | how much world loads around you (2 to 7); lower it if the game runs slowly |
-| FOV | field of view (55 to 100) |
-| Toggle Fullscreen | full screen |
+The pause menu has four tabs: **Game** (the guide, the bestiary, going to your plot), **Graphics**, **Sound** and
+**Player** (your look, the language and your player code). It remembers the last one you opened.
+
+| Tab | Setting | What for |
+|---|---|---|
+| Graphics | Quality | Normal, RTX or Ultra |
+| Graphics | Render distance | how much world loads around you (2 to 7); lower it if the game runs slowly |
+| Graphics | Field of view | how wide you see (55 to 100) |
+| Graphics | Look sensitivity | mouse speed when looking around (0.5 to 2.5) |
+| Graphics | Fullscreen | fill the whole screen |
+| Sound | Master volume | the volume of everything |
+| Sound | Music: on / off | turn the background music off or on |
+| Sound | Music volume | how loud the music plays |
 
 ## The camera
 

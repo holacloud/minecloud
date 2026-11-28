@@ -242,7 +242,7 @@ test('every line is in Spanish and in English, and the panel follows the languag
         assert.ok(html.includes(`id="${id}"`), `${id} is in index.html`);
     }
     // The elements carry no text of their own in the page: all of it comes from the table.
-    const section = html.slice(html.indexOf('id="identity-section"'), html.indexOf('<div class="pause-actions">'));
+    const section = html.slice(html.indexOf('id="identity-section"'), html.indexOf('<button id="settings-resume"'));
     assert.doesNotMatch(section.replace(/<!--[\s\S]*?-->/g, ''), />[^<\s][^<]*</, 'no text written into index.html');
     assert.ok(html.includes('src="js/game/identity.js"'));
 

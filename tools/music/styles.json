@@ -1,0 +1,78 @@
+{
+  "about": "Styles to try before choosing the family of tools/music/tracks.json: each one is the same two situations (day and night on the surface) with other instruments and another character, made by generate.py --catalogue tools/music/styles.json into data/music/styles/.",
+  "common": "TrackType: Music, VocalType: Instrumental. Gentle, calm background music for a children's game about exploring and building, made to be listened to quietly for hours. No vocals, no electronic beats, nothing loud or sudden.",
+  "tracks": [
+    {
+      "id": "piano_day", "style": "Solo piano, minimalist and modern-classical", "seconds": 120,
+      "prompt": "Genre: Modern Classical, Genre: Minimalism, Instruments: Piano. A solo felt piano piece: simple, slow phrases with lots of air between them, soft pedal and a warm close-mic'd sound. Wistful but bright, like a quiet morning walk. D major, 70 BPM."
+    },
+    {
+      "id": "piano_night", "style": "Solo piano, minimalist and modern-classical", "seconds": 120,
+      "prompt": "Genre: Modern Classical, Genre: Minimalism, Instruments: Piano. A solo felt piano nocturne: very slow, low and soft, single notes that ring out and fade, a gentle melody that comes back now and then. Peaceful and sleepy. B minor, 60 BPM."
+    },
+    {
+      "id": "musicbox_day", "style": "Music box and toy instruments", "seconds": 120,
+      "prompt": "Genre: Children, Genre: Lullaby, Instruments: Music Box, Glockenspiel, Celesta, Kalimba. A sweet, twinkling piece of tuned toy instruments: a music box plays a simple melody, a glockenspiel and a celesta sparkle around it and a kalimba plucks soft low notes. Playful, innocent and cosy. D major, 80 BPM."
+    },
+    {
+      "id": "musicbox_night", "style": "Music box and toy instruments", "seconds": 120,
+      "prompt": "Genre: Children, Genre: Lullaby, Instruments: Music Box, Celesta, Kalimba. A slow bedtime music box lullaby: a gentle, slightly sleepy music box melody, a celesta answering softly and a kalimba humming low notes. Dreamy and safe. B minor, 60 BPM."
+    },
+    {
+      "id": "storybook_day", "style": "Small storybook orchestra (woodwinds and pizzicato strings)", "seconds": 120,
+      "prompt": "Genre: Orchestral, Genre: Children, Instruments: Clarinet, Bassoon, Oboe, Flute, Pizzicato Strings. A whimsical storybook orchestra: pizzicato strings tiptoe along, a clarinet and an oboe trade a curious little tune, and a bassoon adds friendly low notes. Light, curious and a little funny, like an illustrated fairy tale. D major, 84 BPM."
+    },
+    {
+      "id": "storybook_night", "style": "Small storybook orchestra (woodwinds and pizzicato strings)", "seconds": 120,
+      "prompt": "Genre: Orchestral, Genre: Children, Instruments: Flute, Clarinet, French Horn, Strings. A gentle storybook orchestra at night: muted strings hold soft chords, a flute and a clarinet sing a slow, tender melody, and a distant French horn answers. Calm, magical and warm. B minor, 64 BPM."
+    },
+    {
+      "id": "folk_day", "style": "Acoustic folk (guitar, ukulele, mandolin)", "seconds": 120,
+      "prompt": "Genre: Acoustic, Genre: Folk, Instruments: Acoustic Guitar, Ukulele, Mandolin, Glockenspiel. A sunny acoustic folk instrumental: a fingerpicked steel-string guitar, a ukulele strumming lightly, a mandolin playing a simple happy tune and a glockenspiel adding sparkles. Warm, homely and carefree. D major, 92 BPM."
+    },
+    {
+      "id": "folk_night", "style": "Acoustic folk (guitar, ukulele, mandolin)", "seconds": 120,
+      "prompt": "Genre: Acoustic, Genre: Folk, Instruments: Acoustic Guitar, Cello. A quiet campfire instrumental: a slow, fingerpicked nylon guitar with soft open chords and a cello humming a long, gentle melody. Calm and cosy under the stars. B minor, 66 BPM."
+    },
+    {
+      "id": "celtic_day", "style": "Celtic (harp, tin whistle, fiddle)", "seconds": 120,
+      "prompt": "Genre: Celtic, Genre: Folk, Instruments: Celtic Harp, Tin Whistle, Fiddle, Bodhran. A bright Celtic instrumental for green hills: a Celtic harp plays a lilting pattern, a tin whistle sings a simple airy melody, a fiddle joins softly and a bodhran taps very gently. Fresh, open and happy. D major, 88 BPM."
+    },
+    {
+      "id": "celtic_night", "style": "Celtic (harp, tin whistle, fiddle)", "seconds": 120,
+      "prompt": "Genre: Celtic, Instruments: Celtic Harp, Low Whistle. A slow Celtic air at night: a low whistle plays a long, tender, slightly mysterious melody over a soft Celtic harp. Misty, peaceful and old. B minor, 60 BPM."
+    },
+    {
+      "id": "handpan_day", "style": "Handpan, kalimba and marimba (warm world percussion, melodic)", "seconds": 120,
+      "prompt": "Genre: World, Genre: Ambient, Instruments: Handpan, Kalimba, Marimba, Shaker. A warm, melodic world instrumental: a handpan plays round, ringing patterns, a kalimba adds bright plucked notes, a marimba rolls softly underneath and a shaker whispers. Sunny, relaxed and organic. D major, 84 BPM."
+    },
+    {
+      "id": "handpan_night", "style": "Handpan, kalimba and marimba (warm world percussion, melodic)", "seconds": 120,
+      "prompt": "Genre: World, Genre: Ambient, Instruments: Handpan, Kalimba. A slow, meditative night piece: a handpan plays soft, ringing notes with long decay and a kalimba plucks a quiet, dreamy figure. Calm and hypnotic. B minor, 62 BPM."
+    },
+    {
+      "id": "zen_day", "style": "East Asian (koto, shakuhachi, guzheng)", "seconds": 120,
+      "prompt": "Genre: World, Genre: Asian, Instruments: Koto, Shakuhachi, Guzheng. A serene East Asian garden instrumental: a koto plucks gentle pentatonic patterns, a guzheng adds flowing glissandi and a breathy shakuhachi plays a slow, peaceful melody. Clear, balanced and calm. D major pentatonic, 72 BPM."
+    },
+    {
+      "id": "zen_night", "style": "East Asian (koto, shakuhachi, guzheng)", "seconds": 120,
+      "prompt": "Genre: World, Genre: Asian, Instruments: Koto, Shakuhachi. A quiet moonlit garden: a shakuhachi plays long, soft, breathy notes with pauses between them, and a koto answers with a few slow plucked notes. Still and contemplative. B minor pentatonic, 56 BPM."
+    },
+    {
+      "id": "jazz_day", "style": "Gentle jazz (vibraphone, nylon guitar, upright bass, brushes)", "seconds": 120,
+      "prompt": "Genre: Jazz, Genre: Bossa Nova, Instruments: Vibraphone, Nylon Guitar, Upright Bass, Brushes. A soft, sunny jazz instrumental: a nylon guitar plays relaxed bossa chords, a vibraphone floats a smooth melody, an upright bass walks gently and brushes swish very quietly on a snare. Easy, warm and friendly. D major, 90 BPM."
+    },
+    {
+      "id": "jazz_night", "style": "Gentle jazz (vibraphone, nylon guitar, upright bass, brushes)", "seconds": 120,
+      "prompt": "Genre: Jazz, Instruments: Piano, Upright Bass, Vibraphone. A late-night jazz ballad, very soft: a piano plays slow, rich chords, an upright bass hums long notes and a vibraphone adds a dreamy melody with gentle tremolo. Cosy and relaxed. B minor, 60 BPM."
+    },
+    {
+      "id": "quartet_day", "style": "String quartet", "seconds": 120,
+      "prompt": "Genre: Classical, Genre: Chamber, Instruments: Violin, Viola, Cello, String Quartet. A light, graceful string quartet: a violin sings a simple, sunny melody, a viola and a second violin weave soft harmonies and a cello plays warm pizzicato notes. Elegant, gentle and happy. D major, 76 BPM."
+    },
+    {
+      "id": "quartet_night", "style": "String quartet", "seconds": 120,
+      "prompt": "Genre: Classical, Genre: Chamber, Instruments: Violin, Viola, Cello, String Quartet. A slow, hushed string quartet: muted strings play long, soft chords, a cello sings a deep, tender melody and a violin answers high and quiet. Peaceful and a little melancholic. B minor, 58 BPM."
+    }
+  ]
+}

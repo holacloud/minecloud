@@ -934,25 +934,71 @@
         .pause-row input[type="range"] {
             width: 100%;
         }
-        .pause-actions {
+        /* The tabs (js/game/menus.js). Every page sits in the same cell of one grid and only the chosen one is
+           visible, so the menu is as tall as its tallest page and does not jump when the tab changes. */
+        #pause-tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        #pause-tabs button {
+            flex: 1;
+            min-width: 0;
+            height: 34px;
+            padding: 0 4px;
+            border: 0;
+            border-radius: 8px 8px 0 0;
+            background: transparent;
+            color: rgba(217, 230, 247, 0.72);
+            font: 700 13px/1 'Consolas', monospace;
+            cursor: pointer;
+        }
+        #pause-tabs button.active {
+            background: rgba(61, 99, 177, 0.82);
+            color: #fff;
+        }
+        #pause-pages {
+            display: grid;
+        }
+        .pause-tab {
+            grid-area: 1 / 1;
             display: flex;
             flex-direction: column;
+            gap: 14px;
+            visibility: hidden;
+        }
+        .pause-tab.active {
+            visibility: visible;
+        }
+        #pause-tab-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-content: start;
             gap: 10px;
         }
-        .pause-actions-main {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .pause-actions button {
-            min-width: 120px;
+        .pause-tab > button {
             height: 40px;
+            padding: 0 8px;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(61, 99, 177, 0.82);
             color: #fff;
-            font: 700 13px/1 'Consolas', monospace;
+            font: 700 13px/1.1 'Consolas', monospace;
             cursor: pointer;
+        }
+        .pause-tab > button.off {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(217, 230, 247, 0.8);
+        }
+        .pause-row input[type="range"]:disabled {
+            opacity: 0.4;
+        }
+        /* The names of the stops of a slider (quality), under it, from end to end. */
+        .pause-steps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(217, 230, 247, 0.6);
         }
         #identity-player {
             font-size: 12px;
@@ -1043,8 +1089,13 @@
         }
         #settings-resume {
             width: 100%;
+            height: 40px;
+            border-radius: 10px;
+            color: #fff;
+            font: 700 13px/1 'Consolas', monospace;
+            cursor: pointer;
             background: linear-gradient(90deg, rgba(44, 150, 88, 0.95), rgba(72, 185, 112, 0.95));
-            border-color: rgba(166, 255, 196, 0.36);
+            border: 1px solid rgba(166, 255, 196, 0.36);
             box-shadow: 0 0 0 2px rgba(67, 211, 119, 0.14);
         }
 
@@ -1627,74 +1678,91 @@
         <div id="crafting-recipes"></div>
         <div id="crafting-detail"></div>
     </div>
+    <!-- Four tabs (js/game/menus.js); a feature puts its control in one with pauseMenuTab (js/extensions.js).
+         The words of data-pause-text elements come from PAUSE_TEXT, in the game's language. -->
     <div id="pause-menu">
-        <h3>Paused</h3>
-        <div class="pause-row">
-            <label for="settings-sensitivity">Look Sensitivity: <span id="settings-sensitivity-value">1.00</span></label>
-            <input id="settings-sensitivity" type="range" min="0.5" max="2.5" step="0.05" value="1">
+        <h3 data-pause-text="title">Paused</h3>
+        <div id="pause-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="game" data-pause-text="tabGame">Game</button>
+            <button type="button" role="tab" data-tab="view" data-pause-text="tabView">Graphics</button>
+            <button type="button" role="tab" data-tab="sound" data-pause-text="tabSound">Sound</button>
+            <button type="button" role="tab" data-tab="player" data-pause-text="tabPlayer">Player</button>
         </div>
-        <div class="pause-row">
-            <label for="settings-volume">Master Volume: <span id="settings-volume-value">80%</span></label>
-            <input id="settings-volume" type="range" min="0" max="1" step="0.05" value="0.8">
-        </div>
-        <div class="pause-row">
-            <label for="settings-render-distance">Render Distance: <span id="settings-render-distance-value">4</span></label>
-            <input id="settings-render-distance" type="range" min="2" max="7" step="1" value="4">
-        </div>
-        <div class="pause-row">
-            <label for="settings-fov">FOV: <span id="settings-fov-value">70</span></label>
-            <input id="settings-fov" type="range" min="55" max="100" step="1" value="70">
-        </div>
-        <div class="pause-row">
-            <label for="settings-language">Idioma / Language</label>
-            <select id="settings-language">
-                <option value="ES">Español</option>
-                <option value="EN">English</option>
-            </select>
-        </div>
-        <!-- Who this browser is, and the recovery code behind its button (js/game/identity.js fills the text). -->
-        <div class="pause-row" id="identity-section">
-            <label id="identity-title"></label>
-            <div id="identity-player"></div>
-            <div class="identity-buttons">
-                <button id="identity-show" type="button"></button>
-                <button id="identity-recover-open" type="button"></button>
-            </div>
-            <div id="identity-code-box" hidden>
-                <p id="identity-warning" class="identity-warning"></p>
-                <code id="identity-code"></code>
-                <div class="identity-buttons">
-                    <button id="identity-copy" type="button"></button>
-                    <button id="identity-regenerate" type="button"></button>
+        <div id="pause-pages">
+            <!-- Buttons that open something (the guide, the bestiary...), added by their features. -->
+            <div class="pause-tab" id="pause-tab-game" role="tabpanel"></div>
+            <div class="pause-tab" id="pause-tab-view" role="tabpanel">
+                <div class="pause-row">
+                    <label for="settings-quality"><span data-pause-text="quality">Quality</span>: <span id="settings-quality-value">Normal</span></label>
+                    <input id="settings-quality" type="range" min="0" max="2" step="1" value="0">
+                    <div class="pause-steps"><span>Normal</span><span>RTX</span><span>Ultra</span></div>
                 </div>
-                <div id="identity-regenerate-confirm" hidden>
-                    <p id="identity-regenerate-ask"></p>
+                <div class="pause-row">
+                    <label for="settings-render-distance"><span data-pause-text="renderDistance">Render distance</span>: <span id="settings-render-distance-value">4</span></label>
+                    <input id="settings-render-distance" type="range" min="2" max="7" step="1" value="4">
+                </div>
+                <div class="pause-row">
+                    <label for="settings-fov"><span data-pause-text="fov">Field of view</span>: <span id="settings-fov-value">70</span></label>
+                    <input id="settings-fov" type="range" min="55" max="100" step="1" value="70">
+                </div>
+                <div class="pause-row">
+                    <label for="settings-sensitivity"><span data-pause-text="sensitivity">Look sensitivity</span>: <span id="settings-sensitivity-value">1.00</span></label>
+                    <input id="settings-sensitivity" type="range" min="0.5" max="2.5" step="0.05" value="1">
+                </div>
+                <button id="settings-fullscreen-toggle" type="button">Fullscreen</button>
+            </div>
+            <div class="pause-tab" id="pause-tab-sound" role="tabpanel">
+                <div class="pause-row">
+                    <label for="settings-volume"><span data-pause-text="volume">Master volume</span>: <span id="settings-volume-value">80%</span></label>
+                    <input id="settings-volume" type="range" min="0" max="1" step="0.05" value="0.8">
+                </div>
+            </div>
+            <div class="pause-tab" id="pause-tab-player" role="tabpanel">
+                <button id="settings-appearance" type="button" data-pause-text="appearance">Edit player</button>
+                <div class="pause-row">
+                    <label for="settings-language">Idioma / Language</label>
+                    <select id="settings-language">
+                        <option value="ES">Español</option>
+                        <option value="EN">English</option>
+                    </select>
+                </div>
+                <!-- Who this browser is, and the recovery code behind its button (js/game/identity.js fills the text). -->
+                <div class="pause-row" id="identity-section">
+                    <label id="identity-title"></label>
+                    <div id="identity-player"></div>
                     <div class="identity-buttons">
-                        <button id="identity-regenerate-yes" type="button"></button>
-                        <button id="identity-regenerate-no" type="button"></button>
+                        <button id="identity-show" type="button"></button>
+                        <button id="identity-recover-open" type="button"></button>
+                    </div>
+                    <div id="identity-code-box" hidden>
+                        <p id="identity-warning" class="identity-warning"></p>
+                        <code id="identity-code"></code>
+                        <div class="identity-buttons">
+                            <button id="identity-copy" type="button"></button>
+                            <button id="identity-regenerate" type="button"></button>
+                        </div>
+                        <div id="identity-regenerate-confirm" hidden>
+                            <p id="identity-regenerate-ask"></p>
+                            <div class="identity-buttons">
+                                <button id="identity-regenerate-yes" type="button"></button>
+                                <button id="identity-regenerate-no" type="button"></button>
+                            </div>
+                        </div>
+                        <div id="identity-code-status" class="identity-status" aria-live="polite"></div>
+                    </div>
+                    <div id="identity-recover-box" hidden>
+                        <p id="identity-recover-help"></p>
+                        <input id="identity-recover-input" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="64">
+                        <div class="identity-buttons">
+                            <button id="identity-recover-submit" type="button"></button>
+                            <button id="identity-recover-cancel" type="button"></button>
+                        </div>
+                        <div id="identity-recover-status" class="identity-status" aria-live="polite"></div>
                     </div>
                 </div>
-                <div id="identity-code-status" class="identity-status" aria-live="polite"></div>
-            </div>
-            <div id="identity-recover-box" hidden>
-                <p id="identity-recover-help"></p>
-                <input id="identity-recover-input" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="64">
-                <div class="identity-buttons">
-                    <button id="identity-recover-submit" type="button"></button>
-                    <button id="identity-recover-cancel" type="button"></button>
-                </div>
-                <div id="identity-recover-status" class="identity-status" aria-live="polite"></div>
             </div>
         </div>
-        <div class="pause-actions">
-            <div class="pause-actions-main">
-                <button id="settings-rtx-toggle" type="button">Toggle RTX</button>
-                <button id="settings-ultra-toggle" type="button">Toggle Ultra</button>
-                <button id="settings-fullscreen-toggle" type="button">Toggle Fullscreen</button>
-                <button id="settings-appearance" type="button">Edit Player</button>
-            </div>
-            <button id="settings-resume" type="button">Resume</button>
-        </div>
+        <button id="settings-resume" type="button" data-pause-text="resume">Resume</button>
     </div>
     <div id="sign-reader">
         <h3>Sign</h3>
@@ -1796,6 +1864,8 @@
     <script src="js/game.js"></script>
     <script src="js/game/block_edits.js"></script>
     <script src="js/game/audio.js"></script>
+    <script src="js/game/music_tracks.js"></script>
+    <script src="js/game/music.js"></script>
     <script src="js/game/menus.js"></script>
     <script src="js/game/identity.js"></script>
     <script src="js/game/survival.js"></script>

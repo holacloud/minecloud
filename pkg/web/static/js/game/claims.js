@@ -393,8 +393,7 @@ Object.assign(Game.prototype, {
     // ---- Going home ----
 
     claimAddPauseButton() {
-        if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
-        const row = document.querySelector('#pause-menu .pause-actions-main');
+        const row = pauseMenuTab('game');
         if (!row || document.getElementById('settings-claim-home')) return;
         const button = document.createElement('button');
         button.id = 'settings-claim-home';

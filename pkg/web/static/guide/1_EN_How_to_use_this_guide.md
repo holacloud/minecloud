@@ -7,7 +7,7 @@ Each number of the guide is a **topic**; if you print it, a topic may take sever
 
 - **H** opens the book **at the topic where you left it**, even after a reload.
 - **H**, **Escape**, the **✕** button or a click outside the book close it.
-- The pause menu (**Escape**) also has a **Guide (H)** button.
+- The pause menu (**Escape**) also has a **Guide (H)** button, in its **Game** tab.
 
 ## Moving from topic to topic
 

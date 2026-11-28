@@ -378,8 +378,7 @@ Object.assign(Game.prototype, {
     },
 
     builderAddPauseButton() {
-        if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
-        const row = document.querySelector('#pause-menu .pause-actions-main');
+        const row = pauseMenuTab('game');
         if (!row || document.getElementById('settings-builder')) return;
         const button = document.createElement('button');
         button.id = 'settings-builder';
