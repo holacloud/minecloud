@@ -1,20 +1,30 @@
 # Modos gráficos
 
-MineCloud tiene tres niveles de gráficos. Cuanto más alto, más bonito... y más trabajo para tu ordenador.
+MineCloud tiene cuatro niveles de gráficos. Cuanto más alto, más bonito... y más trabajo para tu ordenador.
 
 | Modo | Cómo se ve |
 |---|---|
+| **Básica** | como Normal, pero con menos píxeles (la imagen algo más borrosa), hojas macizas sin huecos y espejos que brillan sin reflejar. Para móviles sencillos |
 | **Normal** | texturas sencillas y luz básica, sin sombras. El más ligero |
 | **RTX** | sombras suaves, texturas reales en los bloques principales, mejor iluminación y ondas en el agua |
 | **Ultra** | todo lo de RTX, más cielo realista, **bloom**, rayos de sol y efectos de cine |
 
 ## Modo RTX
 
-- Se elige en el menú de pausa (**Escape**), pestaña **Imagen**: el deslizador **Calidad** tiene tres posiciones,
-  **Normal**, **RTX** y **Ultra**. También se enciende y apaga con el comando **/rtx** o pulsando **R tres veces
+- Se elige en el menú de pausa (**Escape**), pestaña **Imagen**: el deslizador **Calidad** tiene cuatro posiciones,
+  **Básica**, **Normal**, **RTX** y **Ultra**. También se enciende y apaga con el comando **/rtx** o pulsando **R tres veces
   seguidas** (en poco más de un segundo).
 - Los bloques proyectan **sombras**; sin RTX no hay sombras.
 - El agua muestra **ondas** cuando algo la toca.
+
+## Calidad Básica
+
+- Si el juego va a tirones (en un móvil sencillo, por ejemplo), pon el deslizador **Calidad** a la izquierda del todo.
+- El mundo y todo lo que puedes hacer es igual. Solo cambia cómo se ve: la imagen se dibuja con menos píxeles, las
+  hojas de los árboles son macizas y los espejos brillan pero no reflejan.
+- Si la distancia de visión estaba por encima de 3, la baja a 3. Puedes volver a subirla; al dejar Básica vuelve a la
+  que tenías.
+- Elegir RTX o Ultra la apaga.
 
 ## Modo Ultra
 
@@ -38,7 +48,7 @@ El menú de pausa tiene cuatro pestañas: **Juego** (la guía, el bestiario, ir 
 
 | Pestaña | Ajuste | Para qué |
 |---|---|---|
-| Imagen | Calidad | Normal, RTX o Ultra |
+| Imagen | Calidad | Básica, Normal, RTX o Ultra |
 | Imagen | Distancia de visión | cuánto mundo se carga a tu alrededor (2 a 7); bájala si el juego va lento |
 | Imagen | Campo de visión | ángulo de visión (55 a 100) |
 | Imagen | Sensibilidad de la vista | velocidad del ratón al mirar (0,5 a 2,5) |

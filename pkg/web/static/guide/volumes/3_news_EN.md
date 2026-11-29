@@ -4,7 +4,7 @@ Topics of earlier volumes that have changed since they were printed:
 
 - [How to use this guide](1): the "Guide (H)" button is in the Game tab of the pause menu.
 - [Playing together](13): "Edit player" is in the Player tab of the pause menu.
-- [Graphics modes](14): the pause menu has four tabs; the quality, Normal, RTX or Ultra, is chosen with a slider, and the music can be turned off.
+- [Graphics modes](14): the pause menu has four tabs; the quality is chosen with a slider, with a new Basic quality for simple phones, and the music can be turned off.
 - [Sand, cactus and glass](51): sandstone, plain and cut, made from sand, and why it shows layers.
 - [Water](52): two blocks made from ice, the snow block and packed ice, and why snow is white.
 - [Slabs](56): the sandstone slab and the six glazed tile slabs.

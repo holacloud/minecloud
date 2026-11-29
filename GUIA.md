@@ -1128,12 +1128,18 @@ del juego, salvo «Idioma / Language», que se lee en los dos.
 | Pestaña | Qué hay |
 |---|---|
 | **Juego** | Guía (H), Bestiario (B), Ir a mi parcela, Modo constructor: sí / no |
-| **Imagen** | **Calidad** (Normal, RTX, Ultra), distancia de visión (2 a 7), campo de visión (55 a 100), sensibilidad de la vista (0,5 a 2,5) y pantalla completa |
+| **Imagen** | **Calidad** (Básica, Normal, RTX, Ultra), distancia de visión (2 a 7), campo de visión (55 a 100), sensibilidad de la vista (0,5 a 2,5) y pantalla completa |
 | **Sonido** | Volumen general, «Música: sí / no» y volumen de la música |
 | **Jugador** | Editar jugador, idioma y tu código de jugador |
 
-- **Calidad** es un deslizador de tres posiciones; cambia al soltarlo. Ultra va encima de RTX: elegirlo enciende los dos,
-  y bajar a RTX deja RTX. La primera vez Ultra descarga código extra; si no puede, el deslizador vuelve a donde estaba. La
+- **Calidad** es un deslizador de cuatro posiciones; cambia al soltarlo. **Básica** (`applyBasicMode`, `js/game/environment.js`),
+  para móviles de gama de entrada, dibuja 0,75 píxeles por píxel de la página (Normal llega a 1,25: en un móvil son unas
+  tres veces menos píxeles), pinta las hojas macizas, con los huecos rellenos de su color oscurecido (recortar píxeles es
+  caro para las gráficas de los móviles, `isSolidLeaves` en `js/world.js`), y los espejos solo brillan, sin reflejo (cada
+  reflejo dibuja el mundo otra vez). Si la distancia de visión pasa de 3, la baja a 3 (49 trozos en vez de 81, y cada trozo
+  son unas veinte órdenes de dibujo); se puede volver a subir, y al dejar Básica vuelve a la de antes si no se ha tocado.
+  El mundo y la jugabilidad son los mismos. RTX y Ultra la apagan.
+- Ultra va encima de RTX: elegirlo enciende los dos, y bajar a RTX deja RTX. La primera vez Ultra descarga código extra; si no puede, el deslizador vuelve a donde estaba. La
   calidad elegida se recuerda para la próxima vez. **/rtx** y **R** tres veces seguidas siguen funcionando.
 - El menú mide lo que su pestaña más alta, para no dar saltos al cambiar de pestaña.
 - Una función nueva pone su control en una pestaña con `pauseMenuTab('game' | 'view' | 'sound' | 'player')`

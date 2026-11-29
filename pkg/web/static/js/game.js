@@ -73,7 +73,9 @@ class Game {
         this.mouseSensitivity = this.settings.mouseSensitivity;
         this.rtxPreferred = this.settings.rtxModeEnabled;
         this.ultraPreferred = this.settings.ultraModeEnabled;
+        this.basicPreferred = this.settings.basicModeEnabled;
         this.ultraModeEnabled = false;
+        this.basicModeEnabled = false;
         this.renderDistanceSetting = this.settings.renderDistance;
         this.fovSetting = this.settings.fov;
         this.rtxModeEnabled = false;
@@ -333,6 +335,7 @@ class Game {
         this.restoreLastSafePosition();
         this.applyRTXMode(this.rtxPreferred);
         if (this.ultraPreferred) this.applyUltraMode(true);
+        else if (this.basicPreferred && !this.rtxPreferred) this.applyBasicMode(true);
         this.initNetwork();
         this.initHotbar();
         this.initInput();
@@ -387,6 +390,7 @@ class Game {
             mouseSensitivity: 1,
             rtxModeEnabled: false,
             ultraModeEnabled: false,
+            basicModeEnabled: false,
             renderDistance: 4,
             fov: 70
         };
@@ -401,6 +405,7 @@ class Game {
                 mouseSensitivity: typeof parsed.mouseSensitivity === 'number' ? parsed.mouseSensitivity : defaults.mouseSensitivity,
                 rtxModeEnabled: typeof parsed.rtxModeEnabled === 'boolean' ? parsed.rtxModeEnabled : defaults.rtxModeEnabled,
                 ultraModeEnabled: typeof parsed.ultraModeEnabled === 'boolean' ? parsed.ultraModeEnabled : defaults.ultraModeEnabled,
+                basicModeEnabled: typeof parsed.basicModeEnabled === 'boolean' ? parsed.basicModeEnabled : defaults.basicModeEnabled,
                 renderDistance: typeof parsed.renderDistance === 'number' ? parsed.renderDistance : defaults.renderDistance,
                 fov: typeof parsed.fov === 'number' ? parsed.fov : defaults.fov
             };
@@ -415,6 +420,7 @@ class Game {
             mouseSensitivity: this.mouseSensitivity,
             rtxModeEnabled: this.rtxPreferred,
             ultraModeEnabled: this.ultraPreferred,
+            basicModeEnabled: this.basicPreferred,
             renderDistance: this.renderDistanceSetting,
             fov: this.fovSetting
         }));

@@ -97,14 +97,21 @@ test('a tab shows its page alone, and the menu remembers it', () => {
     assert.equal(stored.get('minecloud-pause-tab'), 'sound', 'the first tab shown at start is not a choice');
 });
 
-// A game with only what the quality slider touches: the two modes, each as the real ones switch them.
+// A game with only what the quality slider touches: the three modes, each as the real ones switch them
+// (js/game/environment.js, js/game/ultra.js).
 function qualityGame(context, { ultraFails = false } = {}) {
     const game = new context.Game();
     const log = [];
     Object.assign(game, {
-        rtxModeEnabled: false, ultraModeEnabled: false,
+        rtxModeEnabled: false, ultraModeEnabled: false, basicModeEnabled: false,
         stopMining() {}, resetMiningBlockVisual() {}, updateSettingsUI() { log.push('ui'); },
+        applyBasicMode(enabled) {
+            log.push(`basic ${enabled}`);
+            if (enabled && this.rtxModeEnabled) this.applyRTXMode(false);
+            this.basicModeEnabled = enabled;
+        },
         applyRTXMode(enabled) {
+            if (enabled && this.basicModeEnabled) this.applyBasicMode(false);
             log.push(`rtx ${enabled}`);
             if (!enabled && this.ultraModeEnabled) this.applyUltraMode(false);
             this.rtxModeEnabled = enabled;
@@ -120,28 +127,111 @@ function qualityGame(context, { ultraFails = false } = {}) {
     return { game, log };
 }
 
-test('the quality slider: normal, RTX and ultra, each step switching only what it has to', async () => {
+test('the quality slider: basic, normal, RTX and ultra, each step switching only what it has to', async () => {
     const { context } = loadMenus();
-    assert.deepEqual([...context.PAUSE_QUALITY_NAMES], ['Normal', 'RTX', 'Ultra']);
+    assert.deepEqual([...context.PAUSE_QUALITY_NAMES].map((key) => context.PAUSE_TEXT[key].ES), ['Básica', 'Normal', 'RTX', 'Ultra']);
+    assert.match(menu, /id="settings-quality" type="range" min="0" max="3" step="1"/);
     const { game, log } = qualityGame(context);
-    assert.equal(game.pauseQualityLevel(), 0);
-    await game.pauseSetQuality(1);
-    assert.equal(game.pauseQualityLevel(), 1);
-    await game.pauseSetQuality(2);
-    assert.equal(game.pauseQualityLevel(), 2);
-    await game.pauseSetQuality(1);
-    assert.equal(game.pauseQualityLevel(), 1, 'down from ultra keeps RTX');
-    await game.pauseSetQuality(0);
-    assert.equal(game.pauseQualityLevel(), 0);
-    await game.pauseSetQuality(2);
-    assert.equal(game.pauseQualityLevel(), 2, 'straight from normal to ultra');
-    await game.pauseSetQuality(0);
-    assert.ok(!game.rtxModeEnabled && !game.ultraModeEnabled);
+    const steps = async (...levels) => {
+        for (const level of levels) {
+            await game.pauseSetQuality(level);
+            assert.equal(game.pauseQualityLevel(), level);
+        }
+    };
+    assert.equal(game.pauseQualityLevel(), 1, 'normal is where a new player starts');
+    await steps(0, 1, 2, 3, 2, 1, 0);
     assert.deepEqual(log.filter((line) => line !== 'ui'),
-        ['rtx true', 'ultra true', 'ultra false', 'rtx false', 'ultra true', 'rtx true', 'ultra false', 'rtx false']);
+        ['basic true', 'basic false', 'rtx true', 'ultra true', 'ultra false', 'rtx false', 'basic true']);
+    log.length = 0;
+    await steps(3);
+    assert.deepEqual(log.filter((line) => line !== 'ui'), ['ultra true', 'basic false', 'rtx true'], 'straight from basic to ultra');
+    log.length = 0;
+    await steps(0);
+    assert.deepEqual(log.filter((line) => line !== 'ui'), ['ultra false', 'rtx false', 'basic true'], 'and straight back');
+    assert.ok(!game.rtxModeEnabled && !game.ultraModeEnabled && game.basicModeEnabled);
 
     const failing = qualityGame(context, { ultraFails: true });
-    await failing.game.pauseSetQuality(2);
-    assert.equal(failing.game.pauseQualityLevel(), 0, 'Ultra could not download its code: nothing changed');
+    await failing.game.pauseSetQuality(3);
+    assert.equal(failing.game.pauseQualityLevel(), 1, 'Ultra could not download its code: nothing changed');
     assert.equal(failing.log.at(-1), 'ui', 'and the slider is put back where the game is');
+});
+
+test('basic quality: fewer pixels than the screen, solid leaves, mirrors that only shine, and kept for next time', () => {
+    const environment = readScript('game/environment.js');
+    assert.match(environment, /const ENV_BASIC_PIXEL_RATIO = 0\.75;/);
+    assert.match(environment, /if \(this\.basicModeEnabled && !this\.rtxModeEnabled\) return ENV_BASIC_PIXEL_RATIO;/);
+    assert.match(environment, /applyRTXMode\(enabled\) \{\s+if \(enabled && this\.basicModeEnabled\) this\.applyBasicMode\(false\);/);
+    assert.match(readScript('game/mirrors.js'), /const chosen = this\.basicModeEnabled \? \[\] :/);
+    const game = readScript('game.js');
+    assert.match(game, /basicModeEnabled: this\.basicPreferred/);
+    assert.match(game, /else if \(this\.basicPreferred && !this\.rtxPreferred\) this\.applyBasicMode\(true\);/);
+});
+
+// js/world.js on its own, with a THREE that keeps what each material is made with.
+function loadWorld() {
+    class Material { constructor(params) { Object.assign(this, params); } }
+    const THREE = new Proxy({ MeshLambertMaterial: Material, MeshStandardMaterial: Material, MeshBasicMaterial: Material, FrontSide: 'front', DoubleSide: 'double' },
+        { get: (known, key) => (key in known ? known[key] : {}) });
+    // A 2 by 1 canvas: one green pixel and one hole.
+    const canvas = (pixels) => {
+        const image = { data: Uint8ClampedArray.from(pixels) };
+        return { width: 2, height: 1, getContext: () => ({ drawImage(source) { image.data.set(source.pixels); }, getImageData: () => image, putImageData() {} }), image, pixels };
+    };
+    const context = vm.createContext({ console, Math, Map, Set, THREE, document: { createElement: () => canvas([0, 0, 0, 0, 0, 0, 0, 0]) } });
+    loadScripts(context, (file) => ['extensions.js', 'blockShapes.js', 'world.js'].includes(file));
+    vm.runInContext('Object.assign(this, { WorldRenderer, worldSolidLeavesCanvas });', context);
+    return { context, canvas };
+}
+
+test('solid leaves: the holes take the leaves\' own colour, darker, and the material cuts nothing out', () => {
+    const { context, canvas } = loadWorld();
+    const solid = context.worldSolidLeavesCanvas(canvas([100, 200, 60, 255, 0, 0, 0, 0]));
+    assert.deepEqual([...solid.image.data], [100, 200, 60, 255, 55, 110, 33, 255]);
+
+    const proto = context.WorldRenderer.prototype;
+    const world = {
+        blockTypes: { oak_leaves: { transparent: true }, tall_grass: { transparent: true, solid: false } },
+        rtxModeEnabled: false, basicModeEnabled: false, textures: [],
+        isAlphaCutoutType: proto.isAlphaCutoutType, isSolidLeaves: proto.isSolidLeaves,
+        getTexture(faceSpec, kind, solidLeaves) { return { pattern: faceSpec.pattern, solid: Boolean(solidLeaves) }; }
+    };
+    const material = (type) => proto.createFaceMaterial.call(world, type, { pattern: type });
+    const cut = material('oak_leaves');
+    assert.deepEqual([cut.alphaTest, cut.side, cut.map.solid], [0.4, 'double', false], 'normal: leaves are cut out of their texture');
+    world.basicModeEnabled = true;
+    const leaves = material('oak_leaves');
+    assert.deepEqual([leaves.alphaTest, leaves.transparent, leaves.side, leaves.map.solid], [0, false, 'front', true]);
+    assert.equal(material('tall_grass').alphaTest, 0.4, 'only leaves: grass and flowers keep their shape');
+    world.rtxModeEnabled = true;
+    assert.equal(proto.isSolidLeaves.call(world, 'oak_leaves'), false, 'never with RTX');
+});
+
+test('basic quality brings a far render distance down to 3, and leaving it puts it back unless the player moved it', () => {
+    const context = vm.createContext({ console, Math, JSON, window: { devicePixelRatio: 2 }, THREE: new Proxy({}, { get: () => function () {} }) });
+    vm.runInContext('class Game {}', context);
+    loadScripts(context, (file) => ['extensions.js', 'gameLang.js', 'game/environment.js'].includes(file));
+    vm.runInContext('this.Game = Game;', context);
+    const game = new context.Game();
+    const saved = [];
+    Object.assign(game, {
+        rtxModeEnabled: false, basicModeEnabled: false, renderDistanceSetting: 5, camera: { position: {} },
+        renderer: { setPixelRatio(ratio) { this.ratio = ratio; } },
+        world: { setRenderDistance(distance) { this.distance = distance; }, setBasicMode(on) { this.basic = on; } },
+        updateRTXStatus() {}, updateSettingsUI() {}, saveSettings() { saved.push(game.renderDistanceSetting); }
+    });
+    game.applyBasicMode(true);
+    assert.deepEqual([game.renderDistanceSetting, game.world.distance, game.renderer.ratio, game.world.basic], [3, 3, 0.75, true]);
+    assert.equal(saved.at(-1), 3, 'kept for next time');
+    game.applyBasicMode(false);
+    assert.deepEqual([game.renderDistanceSetting, game.world.distance, game.renderer.ratio], [5, 5, 1.25]);
+
+    game.applyBasicMode(true);
+    game.renderDistanceSetting = 4;
+    game.applyBasicMode(false);
+    assert.equal(game.renderDistanceSetting, 4, 'the player raised it in basic: left as it is');
+    game.renderDistanceSetting = 2;
+    game.applyBasicMode(true);
+    assert.equal(game.renderDistanceSetting, 2, 'a nearer one is not raised');
+    game.applyBasicMode(false);
+    assert.equal(game.renderDistanceSetting, 2);
 });

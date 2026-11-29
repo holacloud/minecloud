@@ -4,7 +4,7 @@ Temas de los volúmenes anteriores que han cambiado desde que se imprimieron:
 
 - [Cómo usar la guía](1): el botón «Guía (H)» está en la pestaña Juego del menú de pausa.
 - [Jugar con otros](13): «Editar jugador» está en la pestaña Jugador del menú de pausa.
-- [Modos gráficos](14): el menú de pausa tiene cuatro pestañas; la calidad, Normal, RTX o Ultra, se elige con un deslizador, y la música se puede apagar.
+- [Modos gráficos](14): el menú de pausa tiene cuatro pestañas; la calidad se elige con un deslizador, con una calidad Básica nueva para móviles sencillos, y la música se puede apagar.
 - [Arena, cactus y vidrio](51): la arenisca, normal y cortada, que se fabrica con arena, y por qué se ve en capas.
 - [Agua](52): dos bloques que se fabrican con hielo, el bloque de nieve y el hielo apretado, y por qué la nieve es blanca.
 - [Losas](56): la losa de arenisca y las seis losas de azulejo vidriado.

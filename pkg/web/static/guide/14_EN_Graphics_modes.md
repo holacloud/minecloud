@@ -1,20 +1,30 @@
 # Graphics modes
 
-MineCloud has three graphics levels. The higher, the prettier... and the more work for your computer.
+MineCloud has four graphics levels. The higher, the prettier... and the more work for your computer.
 
 | Mode | What it looks like |
 |---|---|
+| **Basic** | like Normal, but with fewer pixels (a slightly blurrier picture), solid leaves with no gaps and mirrors that shine without reflecting. For simple phones |
 | **Normal** | simple textures and basic lighting, no shadows. The lightest |
 | **RTX** | soft shadows, real textures on the main blocks, better lighting and ripples on the water |
 | **Ultra** | everything in RTX, plus a realistic sky, **bloom**, sun rays and film effects |
 
 ## RTX mode
 
-- Choose it in the pause menu (**Escape**), **Graphics** tab: the **Quality** slider has three stops,
-  **Normal**, **RTX** and **Ultra**. The **/rtx** command or pressing **R three times in a row** (within about a
+- Choose it in the pause menu (**Escape**), **Graphics** tab: the **Quality** slider has four stops,
+  **Basic**, **Normal**, **RTX** and **Ultra**. The **/rtx** command or pressing **R three times in a row** (within about a
   second) also turns it on and off.
 - Blocks cast **shadows**; without RTX there are no shadows.
 - Water shows **ripples** when something touches it.
+
+## Basic quality
+
+- If the game stutters (on a simple phone, for example), move the **Quality** slider all the way to the left.
+- The world and everything you can do are the same. Only the look changes: the picture is drawn with fewer pixels,
+  tree leaves are solid and mirrors shine but do not reflect.
+- If the render distance was above 3, it comes down to 3. You can raise it again; leaving Basic puts back the one you
+  had.
+- Choosing RTX or Ultra turns it off.
 
 ## Ultra mode
 
@@ -38,7 +48,7 @@ The pause menu has four tabs: **Game** (the guide, the bestiary, going to your p
 
 | Tab | Setting | What for |
 |---|---|---|
-| Graphics | Quality | Normal, RTX or Ultra |
+| Graphics | Quality | Basic, Normal, RTX or Ultra |
 | Graphics | Render distance | how much world loads around you (2 to 7); lower it if the game runs slowly |
 | Graphics | Field of view | how wide you see (55 to 100) |
 | Graphics | Look sensitivity | mouse speed when looking around (0.5 to 2.5) |

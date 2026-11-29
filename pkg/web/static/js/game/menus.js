@@ -29,6 +29,10 @@ const PAUSE_TEXT = {
     tabSound: { ES: 'Sonido', EN: 'Sound' },
     tabPlayer: { ES: 'Jugador', EN: 'Player' },
     quality: { ES: 'Calidad', EN: 'Quality' },
+    qualityBasic: { ES: 'Básica', EN: 'Basic' },
+    qualityNormal: { ES: 'Normal', EN: 'Normal' },
+    qualityRtx: { ES: 'RTX', EN: 'RTX' },
+    qualityUltra: { ES: 'Ultra', EN: 'Ultra' },
     renderDistance: { ES: 'Distancia de visión', EN: 'Render distance' },
     fov: { ES: 'Campo de visión', EN: 'Field of view' },
     sensitivity: { ES: 'Sensibilidad de la vista', EN: 'Look sensitivity' },
@@ -38,8 +42,8 @@ const PAUSE_TEXT = {
     appearance: { ES: 'Editar jugador', EN: 'Edit player' },
     resume: { ES: 'Continuar', EN: 'Resume' }
 };
-// The stops of the quality slider: ultra is built on RTX, so they go in this order.
-const PAUSE_QUALITY_NAMES = ['Normal', 'RTX', 'Ultra'];
+// The stops of the quality slider, as keys of PAUSE_TEXT: basic draws less than normal, and ultra is built on RTX.
+const PAUSE_QUALITY_NAMES = ['qualityBasic', 'qualityNormal', 'qualityRtx', 'qualityUltra'];
 const PAUSE_TAB_STORAGE_KEY = 'minecloud-pause-tab';
 
 function pauseSay(key) {
@@ -388,24 +392,27 @@ Object.assign(Game.prototype, {
         }
     },
 
-    // 0 normal, 1 RTX, 2 ultra (which always comes with RTX).
+    // 0 basic, 1 normal, 2 RTX, 3 ultra (which always comes with RTX).
     pauseQualityLevel() {
-        return this.ultraModeEnabled ? 2 : this.rtxModeEnabled ? 1 : 0;
+        if (this.ultraModeEnabled) return 3;
+        if (this.rtxModeEnabled) return 2;
+        return this.basicModeEnabled ? 0 : 1;
     },
 
     // The quality slider's stops. Ultra downloads its code the first time and turns RTX on by itself; if the
-    // download fails the slider goes back to where the game really is.
+    // download fails the slider goes back to where the game really is. RTX turns basic off by itself.
     async pauseSetQuality(level) {
         if (level !== this.pauseQualityLevel()) {
-            if (level === 2) {
+            if (level === 3) {
                 await this.applyUltraMode(true);
             } else {
                 if (this.ultraModeEnabled) await this.applyUltraMode(false);
-                if (this.rtxModeEnabled !== (level === 1)) {
+                if (this.rtxModeEnabled !== (level === 2)) {
                     this.stopMining();
                     this.resetMiningBlockVisual(true);
-                    this.applyRTXMode(level === 1);
+                    this.applyRTXMode(level === 2);
                 }
+                if (Boolean(this.basicModeEnabled) !== (level === 0)) this.applyBasicMode(level === 0);
             }
         }
         this.updateSettingsUI();
@@ -421,7 +428,7 @@ Object.assign(Game.prototype, {
         set('settings-render-distance-value', String(this.renderDistanceSetting));
         set('settings-fov-value', String(this.fovSetting));
         const quality = this.pauseQualityLevel();
-        set('settings-quality-value', PAUSE_QUALITY_NAMES[quality]);
+        set('settings-quality-value', pauseSay(PAUSE_QUALITY_NAMES[quality]));
         set('settings-fullscreen-toggle', document.fullscreenElement ? pauseSay('fullscreenOff') : pauseSay('fullscreenOn'));
 
         const sensitivityInput = document.getElementById('settings-sensitivity');

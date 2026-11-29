@@ -2,6 +2,12 @@
 // Mixed into Game.prototype; `this` is the Game instance.
 
 const RAIN_DAY_CHANCE = 0.05;
+// Pixels drawn per pixel of the page in basic quality (getPixelRatioLimit): about half as many as normal on a
+// computer, and a third as many on a phone (where normal draws up to 1.25 for each pixel of the page).
+const ENV_BASIC_PIXEL_RATIO = 0.75;
+// The farthest render distance basic quality starts with: 49 chunks instead of the 81 of the default 4, and each
+// chunk is some twenty draw calls (applyBasicMode). The player may raise it again.
+const ENV_BASIC_RENDER_DISTANCE = 3;
 
 // The day's shower, picked from the world day: { start, end } as timeOfDay fractions, or null on
 // a dry day. Every player gets the same weather, a time sync never re-rolls it, and the
@@ -129,7 +135,7 @@ Object.assign(Game.prototype, {
         const statusEl = document.getElementById('rtx-status');
         if (!statusEl) return;
 
-        statusEl.textContent = this.ultraModeEnabled ? 'Ultra' : this.rtxModeEnabled ? 'On' : 'Off';
+        statusEl.textContent = this.ultraModeEnabled ? 'Ultra' : this.rtxModeEnabled ? 'On' : this.basicModeEnabled ? 'Basic' : 'Off';
         statusEl.style.color = this.ultraModeEnabled ? '#FFD36B' : this.rtxModeEnabled ? '#7CE7FF' : '#FFFFFF';
     },
 
@@ -256,8 +262,10 @@ Object.assign(Game.prototype, {
         }
     },
 
-    // The HDR pipeline in ultra mode is costly per pixel, so it renders at a lower ratio than RTX.
+    // The HDR pipeline in ultra mode is costly per pixel, so it renders at a lower ratio than RTX. Basic quality
+    // draws fewer pixels than the screen has (ENV_BASIC_PIXEL_RATIO) and lets the browser stretch them.
     getPixelRatioLimit() {
+        if (this.basicModeEnabled && !this.rtxModeEnabled) return ENV_BASIC_PIXEL_RATIO;
         const limit = this.ultraModeEnabled ? 1.5 : this.rtxModeEnabled ? 2 : 1.25;
         return Math.min(window.devicePixelRatio, limit);
     },
@@ -348,6 +356,7 @@ Object.assign(Game.prototype, {
     },
 
     applyRTXMode(enabled) {
+        if (enabled && this.basicModeEnabled) this.applyBasicMode(false);
         this.rtxModeEnabled = enabled;
 
         const skyColor = new THREE.Color(enabled ? 0x9BB7D1 : 0x87CEEB);
@@ -430,6 +439,40 @@ Object.assign(Game.prototype, {
         generator.dispose();
         geometry.dispose();
         return this.skyEnvironment;
+    },
+
+    // Basic quality, below normal, for entry-level phones: the same world drawn with less work. A quarter fewer
+    // pixels each way than the screen has, which is what a slow phone's graphics chip pays for most; leaves drawn
+    // solid instead of cut out of their texture (a cut-out pixel is costly to the chips of phones, and a forest
+    // fills the screen with them, js/world.js setBasicMode); and mirrors that shine without reflecting, as each
+    // reflection draws the world once more (js/game/mirrors.js). A render distance above ENV_BASIC_RENDER_DISTANCE
+    // comes down to it, and goes back up when basic is left, unless the player has moved it since. Normal and RTX
+    // turn it off.
+    applyBasicMode(enabled) {
+        if (enabled && this.rtxModeEnabled) {
+            this.stopMining();
+            this.resetMiningBlockVisual(true);
+            this.applyRTXMode(false);
+        }
+        if (enabled && !this.basicModeEnabled && this.renderDistanceSetting > ENV_BASIC_RENDER_DISTANCE) {
+            this.basicDistanceBefore = this.renderDistanceSetting;
+            this.environmentSetRenderDistance(ENV_BASIC_RENDER_DISTANCE);
+        } else if (!enabled && this.basicModeEnabled && this.basicDistanceBefore && this.renderDistanceSetting === ENV_BASIC_RENDER_DISTANCE) {
+            this.environmentSetRenderDistance(this.basicDistanceBefore);
+        }
+        if (!enabled) this.basicDistanceBefore = null;
+        this.basicModeEnabled = enabled;
+        this.basicPreferred = enabled;
+        this.renderer.setPixelRatio(this.getPixelRatioLimit());
+        this.world.setBasicMode(enabled);
+        this.updateRTXStatus();
+        this.saveSettings();
+        this.updateSettingsUI();
+    },
+
+    environmentSetRenderDistance(distance) {
+        this.renderDistanceSetting = distance;
+        this.world.setRenderDistance(distance, this.camera.position);
     },
 
     toggleRTXMode() {

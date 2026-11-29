@@ -11,6 +11,7 @@
 //   (mirrorPlaneBudget, MIRROR_SECOND_MIN_COVER): a corner, or two sides of a cube. Two is the hard
 //   cap. It refreshes half as often as the first, it drops back to one under load and it stays
 //   there for a while. Touch screens only ever reflect one.
+// - In basic quality no plane is reflected and every mirror gets the sheen.
 // - Mirrors on other planes get a sheen (mirrorsSetSheen): quads that multiply what is under them
 //   by a brightness that moves with the view, so they read as polished metal and not as a mirror
 //   that broke. One draw call and no pass; it keeps the lighting of the block below it.
@@ -569,7 +570,8 @@ Object.assign(Game.prototype, {
         const opaque = (x, y, z) => registry.fullCube[this.world.getBlockId(x, y, z)] === 1;
         const previous = (this.mirrorPlanes || []).map((plane) => plane.key);
         const budget = this.mirrorBudget ? this.mirrorBudget.planes : 1;
-        const chosen = mirrorPlanesToDraw(mirrorRankPlanes(faces, view, previous, opaque), budget);
+        // Basic quality (js/game/environment.js applyBasicMode) reflects nothing: every mirror only shines.
+        const chosen = this.basicModeEnabled ? [] : mirrorPlanesToDraw(mirrorRankPlanes(faces, view, previous, opaque), budget);
         const nearest = (a, b) => mirrorFaceDistance(a, eye) - mirrorFaceDistance(b, eye);
         const planeOf = ({ key, face }) => ({
             key, face,

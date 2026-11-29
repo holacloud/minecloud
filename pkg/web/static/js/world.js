@@ -3,6 +3,32 @@ const SIGN_BOARD_BOTTOM = 1 - SIGN_BOARD_HEIGHT;
 // A box's +z face turned to look each way.
 const SIGN_BOARD_TURN = { n: Math.PI, e: Math.PI / 2, s: 0, w: -Math.PI / 2 };
 
+// A leaves texture with its holes filled (basic quality, WorldRenderer.isSolidLeaves): each see-through pixel
+// takes the colour of the leaves' own pixels, darkened, as the shade inside a bush. A new canvas; the original is
+// kept for the other qualities.
+function worldSolidLeavesCanvas(source) {
+    const canvas = document.createElement('canvas');
+    canvas.width = source.width;
+    canvas.height = source.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(source, 0, 0);
+    const image = context.getImageData(0, 0, canvas.width, canvas.height);
+    const data = image.data;
+    let red = 0, green = 0, blue = 0, count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 128) continue;
+        red += data[i]; green += data[i + 1]; blue += data[i + 2]; count++;
+    }
+    const shade = count ? [red, green, blue].map((sum) => Math.round(sum / count * 0.55)) : [40, 70, 30];
+    for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3] / 255;
+        for (let c = 0; c < 3; c++) data[i + c] = Math.round(data[i + c] * alpha + shade[c] * (1 - alpha));
+        data[i + 3] = 255;
+    }
+    context.putImageData(image, 0, 0);
+    return canvas;
+}
+
 class WorldRenderer {
     constructor(scene) {
         this.scene = scene;
@@ -23,6 +49,7 @@ class WorldRenderer {
         this.chunkSize = CHUNK_SIZE;
         this.renderDistance = 4;
         this.rtxModeEnabled = false;
+        this.basicModeEnabled = false;
         // Ultra builds on RTX: larger textures, roughness maps, wind and animated water.
         this.ultraModeEnabled = false;
         this.windUniforms = { windTime: { value: 0 }, windStrength: { value: 0 } };
@@ -523,6 +550,25 @@ class WorldRenderer {
         }
     }
 
+    // Basic quality (js/game/environment.js applyBasicMode): leaves become solid blocks of their colour, with no
+    // see-through holes, so a forest is drawn without cutting pixels out (worldSolidLeavesCanvas).
+    setBasicMode(enabled) {
+        if (this.basicModeEnabled === enabled) return;
+        this.basicModeEnabled = enabled;
+        this.disposeCache(this.chunkMaterials);
+        this.disposeCache(this.materials);
+        this.disposeCache(this.faceMaterials);
+        for (const key of this.activeChunks) {
+            const [chunkX, chunkZ] = key.split(',').map(Number);
+            this.requestRebuild(chunkX, chunkZ);
+        }
+    }
+
+    // Leaves drawn solid: basic quality, and never with RTX.
+    isSolidLeaves(type) {
+        return this.basicModeEnabled && !this.rtxModeEnabled && (type === 'leaves' || type.endsWith('_leaves'));
+    }
+
     setUltraMode(enabled) {
         if (this.ultraModeEnabled === enabled) return;
         this.ultraModeEnabled = enabled;
@@ -804,13 +850,14 @@ class WorldRenderer {
         return this.generateFaceTextures(faceSpec).albedo;
     }
 
-    getTexture(faceSpec, kind = 'albedo') {
-        const cacheKey = `${this.rtxModeEnabled ? 'rtx' : 'base'}:${kind}:${faceSpec.pattern}:${faceSpec.tint}:${faceSpec.label || ''}`;
+    getTexture(faceSpec, kind = 'albedo', solid = false) {
+        const cacheKey = `${this.rtxModeEnabled ? 'rtx' : 'base'}:${kind}:${faceSpec.pattern}:${faceSpec.tint}:${faceSpec.label || ''}${solid ? ':solid' : ''}`;
         let texture = this.textures.get(cacheKey);
         if (texture) return texture;
 
         const generated = this.generateFaceTextures(faceSpec);
-        texture = new THREE.CanvasTexture(generated[kind] || generated.albedo);
+        const canvas = generated[kind] || generated.albedo;
+        texture = new THREE.CanvasTexture(solid ? worldSolidLeavesCanvas(canvas) : canvas);
         // Sprites must not wrap, or filtering bleeds the bottom row into the top edge.
         const atlas = Boolean(TEXTURE_PATTERNS[faceSpec.pattern] && TEXTURE_PATTERNS[faceSpec.pattern].atlas);
         const sprite = ['tall_grass', 'flower', 'mushroom', 'torch', 'ladder', 'spray_paint'].includes(faceSpec.pattern) ||
@@ -879,11 +926,12 @@ class WorldRenderer {
                 side: THREE.FrontSide
             });
         }
-        const alphaCutout = this.isAlphaCutoutType(type);
-        const transparent = Boolean(def.transparent) && !alphaCutout;
+        const solidLeaves = this.isSolidLeaves(type);
+        const alphaCutout = !solidLeaves && this.isAlphaCutoutType(type);
+        const transparent = !solidLeaves && Boolean(def.transparent) && !alphaCutout;
         const depthWrite = type === 'water' ? true : (!transparent || alphaCutout);
         const common = {
-            map: this.getTexture(faceSpec, 'albedo'),
+            map: this.getTexture(faceSpec, 'albedo', solidLeaves),
             transparent,
             opacity: def.opacity || 1,
             alphaTest: alphaCutout ? 0.4 : 0,
